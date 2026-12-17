@@ -43,7 +43,7 @@ button:not(.s):not(.d):not(.chip):not(.opt):not(.swt):not(.big2){box-shadow:0 1p
 .card img{object-fit:contain;max-height:78vh;background:var(--in)}
 @media (max-width:480px){main{padding:12px 12px 40px}h1{font-size:18px}.card{padding:16px}.big{font-size:36px;letter-spacing:4px}.slide{min-height:220px}.slide h2{font-size:25px}.slide div{font-size:18px}.opt{font-size:17px;min-height:76px;padding:12px}button{padding:12px 16px}.timer{font-size:34px}}
 @media (min-width:900px){main{max-width:1100px;padding:20px 24px 64px}body::before{height:calc(110px + env(safe-area-inset-top,0px))}h1{font-size:26px}.tag{margin-bottom:34px}.card{padding:28px}.big2{display:inline-block;vertical-align:top;width:calc(50% - 8px);margin:14px 12px 14px 0;min-height:130px;font-size:24px}.big2:nth-of-type(2){margin-right:0}.slide{min-height:440px}.slide h2{font-size:46px}.slide div{font-size:28px}.opts{gap:16px}.opt{min-height:128px;font-size:25px;padding:24px}.timer{font-size:64px}.bar{height:12px}.big{font-size:72px;letter-spacing:10px}.lb div{font-size:19px;padding:13px 16px}.ab{width:34px;height:34px;font-size:15px}.chip{font-size:16px}textarea{min-height:260px}}
-.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0}.pod div{flex:1;max-width:200px;text-align:center;border-radius:10px 10px 0 0;padding:10px 6px;color:#fff;background:var(--pr);animation:rise .6s ease-out both}.pod .p1{height:150px;background:var(--gold)}.pod .p2{height:110px;background:#64748b}.pod .p3{height:96px;background:#a16207}.pod b{display:block;font-size:24px}.card{animation:fi .25s ease-out}@keyframes rise{from{transform:translateY(40px);opacity:0}}@keyframes fi{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}.lib{display:flex;gap:6px;align-items:center;margin:4px 0}.lib button{margin:0}.logo{height:30px;vertical-align:middle;border-radius:4px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0}.pod div{flex:1;max-width:200px;text-align:center;border-radius:10px 10px 0 0;padding:10px 6px;color:#fff;background:var(--pr);animation:rise .6s ease-out both}.pod .p1{height:150px;background:var(--gold)}.pod .p2{height:110px;background:#64748b}.pod .p3{height:96px;background:#a16207}.pod b{display:block;font-size:24px}.card{animation:fi .3s ease-out}@keyframes rise{from{transform:translateY(40px);opacity:0}}@keyframes fi{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}.lib{display:flex;gap:6px;align-items:center;margin:4px 0}.lib button{margin:0}.logo{height:30px;vertical-align:middle;border-radius:4px}
 .badge{display:inline-block;background:var(--in);border:1px solid var(--gold);border-radius:999px;padding:3px 10px;margin:3px;font-size:13px;font-weight:700}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;background:var(--no);color:#fff;padding:12px;border-radius:8px;text-align:center;z-index:9}
 #qa .card{animation:none}summary{cursor:pointer;font-weight:600;padding:8px 0}
@@ -126,66 +126,206 @@ body.student-presentation{background:#050b16;color:#fff;overflow:hidden}body.stu
 @media(orientation:landscape) and (max-height:600px){.presentation-stage{height:76vh}.slide-navigator{max-height:76vh}}
 
 
-/* EDU SMART Presenter V4 — classroom UX */
-.room-bar{position:fixed;z-index:120;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.room-code,.room-menu-trigger{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:42px;border:1px solid #ffffff35;border-radius:14px;background:#071426eF;color:#fff;padding:8px 13px;box-shadow:0 8px 24px #0004;backdrop-filter:blur(14px);font-weight:800;letter-spacing:.08em}
-.room-code small{font-size:10px;letter-spacing:.12em;color:#a9bdd9;font-weight:700}.room-menu-trigger{width:44px;justify-content:center;padding:8px;font-size:20px}
-body.classroom-active{background:#050b16;color:#f8fafc}body.classroom-active::before{display:none!important}body.classroom-active #burger,body.classroom-active #tools,body.classroom-active #app>h1{display:none!important}
-body.classroom-active main{max-width:none!important;width:100%;padding:64px 14px 24px!important;margin:0!important}
-body.student-presentation main{padding:0!important}
-body.student-presentation .room-bar{display:flex!important}
-body.student-presentation #view{height:100dvh!important;margin:0!important;padding-top:0!important}
-body.student-presentation .presentation-stage{height:100dvh!important;width:100vw!important;min-height:0!important;border:0!important;border-radius:0!important}
-body.student-presentation .ink-layer{pointer-events:none!important;touch-action:pan-y pinch-zoom!important}
-.presentation-stage{touch-action:pan-y pinch-zoom!important;background:#080f1e}
-.presentation-stage .ink-layer{pointer-events:none;touch-action:auto}
-.presentation-stage .ink-layer.active{pointer-events:auto;touch-action:none}
-.presenter-layout{grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:18px;align-items:start}
-.slide-navigator{max-height:calc(100dvh - 112px);padding:10px;scrollbar-width:thin}
-.slide-thumb{border-radius:10px;transition:border-color .18s,transform .18s,box-shadow .18s}
-.slide-thumb.active{border-color:#f4c64e;box-shadow:0 0 0 2px #f4c64e55,0 8px 20px #0002!important;transform:translateY(-1px)}
-.presenter-main{display:flex;flex-direction:column;gap:10px;min-width:0}
-.presentation-stage{height:min(72vh,820px);min-height:320px;border-radius:16px;box-shadow:0 16px 40px #0004}
-.presentation-stage .slide-content{padding:clamp(16px,3vw,40px)}
-.presenter-controls{display:flex;flex-wrap:wrap;gap:8px}
-.presenter-controls button{border-radius:12px;padding:10px 14px}
-.next-preview{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#101b2e;border:1px solid #334155;border-radius:12px;color:#e8edf5}
-.next-preview .thumb-preview{width:112px;flex:none;aspect-ratio:16/9;background:#fff;color:#172033;border-radius:7px;overflow:hidden;padding:6px;font-size:9px;line-height:1.2}
-.next-preview .thumb-preview img{width:100%;height:100%;object-fit:contain}
-.next-preview small{display:block;color:#a9bdd9;font-size:11px;font-weight:700}
-.presenter-menu{inset:calc(60px + env(safe-area-inset-top,0px)) 10px auto auto;width:min(430px,calc(100vw - 20px));max-height:calc(100dvh - 84px);border-radius:18px;padding:16px;animation:menuIn .18s ease-out;overscroll-behavior:contain}
-@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
-.presenter-menu .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.presenter-menu button{min-height:44px;border-radius:11px;font-size:14px}
-.presenter-menu .menu-section{border-top:1px solid #ffffff20;margin-top:12px;padding-top:12px}
-.presenter-menu .menu-section h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9fb2cc;margin:0 0 8px}
-.presenter-menu .tool-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.presenter-menu .tool-row button{padding:9px 6px}
-.presenter-menu .tool-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-top:10px}
-.presenter-menu label{font-size:12px;color:#cbd5e1;display:flex;flex-direction:column;gap:6px}
-.presenter-menu input[type=color]{width:100%;height:38px;padding:3px;border:1px solid #52627a;background:#0b1527;border-radius:9px}
-.presenter-menu input[type=range]{width:100%;accent-color:#72a5ff}
-.presenter-menu .roster{max-height:190px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px}
-.presenter-menu .roster .chip{background:#1b2a42;color:#fff;border-color:#40516c}
-.presenter-menu .menu-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.presenter-menu .danger{background:#b42335}
-.presenter-menu .lang-row{display:flex;gap:7px}.presenter-menu .lang-row button{flex:1}
-.presenter-menu .lang-row button.on{background:#3978dc;color:#fff;border-color:#8bb7ff}
-.student-presentation .presentation-stage .slide-content{overflow:auto;touch-action:pan-y pinch-zoom}
-.student-presentation .presentation-stage .slide-content img{max-width:100%;max-height:100%;object-fit:contain}
-.student-presentation .student-room-menu{position:fixed;z-index:130;top:calc(60px + env(safe-area-inset-top,0px));right:10px;width:min(330px,calc(100vw - 20px));padding:14px;background:#101b2e;color:#fff;border:1px solid #52627a;border-radius:16px;box-shadow:0 16px 50px #0009;display:none}
-.student-presentation .student-room-menu.open{display:block}
-.student-room-menu button{width:100%;margin:4px 0;border-radius:11px}
-.room-qr-modal{position:fixed;z-index:150;inset:0;background:#020617c9;display:grid;place-items:center;padding:18px}
-.room-qr-modal[hidden]{display:none!important}.room-qr-modal .qr-card{width:min(330px,100%);background:#fff;color:#142033;border-radius:18px;padding:20px;text-align:center;box-shadow:0 20px 60px #0008}
-.room-qr-modal #roomQr{display:flex;justify-content:center;margin:14px auto}
-.room-qr-modal button{width:100%;margin:5px 0}
-body:fullscreen{background:#050b16}
-@media(max-width:760px){body.classroom-active main{padding:60px 8px 12px!important}.presenter-layout{grid-template-columns:1fr}.presenter-main{order:1}.slide-navigator{order:2;max-height:20dvh;flex-direction:row;overflow-x:auto;overflow-y:hidden}.slide-thumb{min-width:120px;width:120px}.presentation-stage{height:62dvh;min-height:240px}.next-preview{display:flex;padding:7px 9px;gap:8px}.next-preview .thumb-preview{width:76px;padding:4px}.presenter-menu{inset:calc(58px + env(safe-area-inset-top,0px)) 8px auto 8px;width:auto}.room-code{min-height:38px;padding:6px 10px}.room-code small{font-size:9px}}
-@media(orientation:landscape) and (max-height:560px){body.classroom-active main{padding-top:54px!important}.presenter-layout{grid-template-columns:150px minmax(0,1fr)}.slide-navigator{max-height:calc(100dvh - 66px)}.presentation-stage{height:calc(100dvh - 90px);min-height:180px}.next-preview{display:none}}
-@media(prefers-reduced-motion:reduce){.presenter-menu{animation:none!important}.slide-thumb{transition:none!important}}
+/* EDU SMART V4.1 — focused presentation controls */
+:root{--es-glass:rgba(9,18,34,.96)}
+body.teacher-presentation,body.student-presentation{overscroll-behavior:none}
+.presenter-layout{grid-template-columns:minmax(145px,205px) minmax(0,1fr);gap:clamp(8px,1.5vw,18px);align-items:stretch}
+.presenter-main{display:flex;flex-direction:column;min-height:0;gap:8px}
+.presentation-stage{height: min(76vh,820px);min-height:300px;touch-action:pan-y;box-shadow:0 12px 34px #0002}
+.presentation-stage:fullscreen{height:100dvh!important;max-height:none!important;min-height:0!important}
+.presentation-stage .slide-content{overscroll-behavior:contain}
+.slide-navigator{scrollbar-width:thin;scroll-behavior:smooth}
+.slide-thumb{transition:border-color .18s,transform .18s,background .18s}
+.slide-thumb:active{transform:scale(.985)}
+.presenter-controls{display:none!important}
+body.presenter-mode #tools{display:none!important}
+.es-room-code{position:fixed;z-index:120;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #ffffff38;border-radius:12px;background:#081426eF;color:#fff;box-shadow:0 5px 22px #0003;font-size:13px;backdrop-filter:blur(12px)}
+.es-room-code b{letter-spacing:1.5px;font-size:15px}.es-room-code button{margin:0;padding:4px 7px;font-size:12px;background:#244b82}
+.es-menu-trigger{position:fixed;z-index:130;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:48px;height:48px;border-radius:15px;border:1px solid #ffffff42;background:#14243b;color:#fff;font-size:22px;box-shadow:0 7px 24px #0004;display:grid;place-items:center}
+.es-menu-trigger:active{transform:scale(.96)}
+.presenter-menu{inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;width:min(390px,calc(100vw - 24px));max-height:min(78dvh,720px);padding:16px;background:var(--es-glass);border:1px solid #64748b88;border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 20px 70px #0009;transform:translateY(10px) scale(.98);opacity:0;transition:transform .2s ease,opacity .2s ease}
+.presenter-menu.open{display:block;transform:translateY(0) scale(1);opacity:1}
+.presenter-menu .menu-title{display:flex;align-items:center;justify-content:space-between;font-size:17px;margin:0 0 12px}
+.es-menu-section{border-top:1px solid #ffffff20;padding:10px 0}
+.es-menu-section h3{font-size:13px;color:#b9c9df;margin:0 0 8px;font-weight:700}
+.es-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.presenter-menu button{border-radius:11px;min-height:42px;font-size:13px;padding:9px 10px}
+.presenter-menu button.s{background:#1b2b43;color:#f8fafc;border-color:#40516a}
+.presenter-menu button.tool-active{outline:2px solid #fbbf24;background:#294a70}
+.es-tool-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#e7edf7;font-size:12px;margin-top:9px}
+.es-tool-row input[type=color]{width:40px;height:34px;padding:2px;border:1px solid #52627a;background:#17253a;border-radius:8px}
+.es-tool-row input[type=range]{flex:1;min-width:100px;accent-color:#60a5fa}
+.es-code-modal{position:fixed;inset:0;z-index:160;background:#020817c9;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
+.es-code-card{width:min(420px,100%);background:#101d31;color:white;border:1px solid #52627a;border-radius:20px;padding:22px;text-align:center;box-shadow:0 22px 70px #0008}
+.es-code-card #qr{display:flex;justify-content:center;background:white;padding:12px;border-radius:12px;width:max-content;margin:16px auto}
+.es-code-card .big{font-size:28px;letter-spacing:4px;font-weight:900}
+.es-participants{max-height:190px;overflow:auto;scrollbar-width:thin}
+.es-student-exit{position:fixed;z-index:125;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));margin:0;padding:8px 12px;border-radius:11px;background:#14243beF;border:1px solid #ffffff45;color:#fff;font-size:12px;box-shadow:0 5px 18px #0004}.es-nav-student{position:fixed;z-index:110;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:14px;background:#081426dc;color:#fff;backdrop-filter:blur(12px);box-shadow:0 5px 24px #0005}
+.es-nav-student button{margin:0;padding:7px 12px;min-width:42px;background:#244b82}
+.es-follow{font-size:11px;color:#dbeafe;white-space:nowrap}
+.es-fullscreen-exit{position:fixed;z-index:150;right:12px;bottom:12px;background:#0f2747;color:#fff;border:1px solid #ffffff55;border-radius:12px;padding:10px 13px;display:none}
+:fullscreen .es-fullscreen-exit{display:block}
+.student-presentation .presentation-stage{touch-action:pan-x pan-y pinch-zoom}.student-presentation .ink-layer{pointer-events:none;touch-action:pan-x pan-y pinch-zoom}body.teacher-presentation:not(.ink-active) .ink-layer{pointer-events:none;touch-action:pan-x pan-y pinch-zoom}body.teacher-presentation.ink-active .ink-layer{pointer-events:auto;touch-action:none}
+@media(max-width:700px){.presenter-layout{display:flex;flex-direction:column;gap:8px}.slide-navigator{order:2;max-height:90px;flex-direction:row;padding:5px}.slide-thumb{min-width:104px;width:104px;padding:4px}.slide-thumb .thumb-preview{height:48px}.presenter-main{order:1}.presentation-stage{width:100%;height:calc(100dvh - 160px);min-height:250px}.presenter-menu{max-height:78dvh}.es-room-code{font-size:11px}.es-room-code b{font-size:13px}.es-menu-trigger{width:44px;height:44px}}
+@media(orientation:landscape) and (max-height:600px){.presenter-layout{display:grid;grid-template-columns:minmax(112px,160px) minmax(0,1fr)}.slide-navigator{max-height:calc(100dvh - 20px)}.presentation-stage{height:calc(100dvh - 90px);min-height:0}}
+@media(prefers-reduced-motion:reduce){.presenter-menu,.slide-thumb,.es-menu-trigger{transition:none}}
 
-</style><meta name="theme-color" content="#0b2545"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><button id="burger" aria-label="Menyu" onclick="openMenu()"><span></span><span></span><span></span></button><main id="app"></main>
+
+/* ===== EDU SMART V5 ===== */
+#fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#fx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.42;animation:blob 22s ease-in-out infinite alternate}
+#fx i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#3b82f6}
+#fx i:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:18vh;background:#f59e0b;animation-duration:27s;opacity:.26}
+#fx i:nth-child(3){width:42vmax;height:42vmax;left:20vw;bottom:-22vmax;background:#10b981;animation-duration:31s;opacity:.26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fx i{opacity:.2}}
+:root[data-theme="dark"] #fx i{opacity:.2}
+body.presenter-mode #fx{display:none}
+@keyframes blob{to{transform:translate(8vmax,6vmax) scale(1.18)}}
+.card{background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px)}
+#view .card{animation:none}
+#view.anim .card{animation:fi .4s cubic-bezier(.2,.8,.2,1) both}
+/* logotip */
+.mk{display:inline-flex;vertical-align:middle;margin-right:8px}
+.mk svg{width:26px;height:26px;stroke:#ffd25a;filter:drop-shadow(0 0 8px rgba(255,210,90,.6));animation:glow2 2.4s ease-in-out infinite alternate}
+@keyframes glow2{to{filter:drop-shadow(0 0 14px rgba(255,210,90,.95))}}
+/* kirish animatsiyasi */
+#intro::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 22%,rgba(59,130,246,.38),transparent 42%),radial-gradient(circle at 82% 78%,rgba(245,158,11,.28),transparent 42%);animation:fade 1s both}
+#intro>*{position:relative;z-index:1}
+.ring{position:relative}
+.orbit{position:absolute!important;inset:-20px;border-radius:50%;animation:spin 3.2s linear infinite;pointer-events:none}
+.orbit i{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd25a;box-shadow:0 0 14px #ffd25a;top:0;left:50%;margin-left:-4px}
+.orbit i+i{top:auto;bottom:0;background:#60a5fa;box-shadow:0 0 14px #60a5fa}
+@keyframes spin{to{transform:rotate(360deg)}}
+.word{text-shadow:0 0 24px rgba(255,210,90,.35);animation:wglow 2s 1s ease-in-out infinite alternate}
+@keyframes wglow{to{text-shadow:0 0 40px rgba(255,210,90,.8)}}
+.loadbar{width:min(220px,60vw);height:3px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.loadbar i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#ffd25a);animation:ld 2s ease-out both}
+@keyframes ld{from{width:0}}
+/* bosh sahifa kartalari */
+button.tile{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;box-shadow:0 10px 28px rgba(15,27,45,.22)}
+button.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+button.tile:hover::before{transform:translateX(120%)}
+button.tile:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 20px 44px rgba(15,27,45,.3)}
+button.tile svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+button.tile:hover svg{transform:rotate(-8deg) scale(1.14)}
+.t-class{background:linear-gradient(135deg,#1d4ed8,#6d28d9)!important}
+.t-quiz{background:linear-gradient(135deg,#d97706,#dc2626)!important}
+.t-join{background:linear-gradient(135deg,#059669,#0891b2)!important}
+.rpl{position:relative;overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+#toast{z-index:400}#toast.ok{background:#15803d}
+#cfx{position:fixed;inset:0;width:100vw;height:100vh;z-index:300;pointer-events:none}
+/* test: variantlar, taymer */
+#view.anim .opt{animation:optin .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes optin{from{opacity:0;transform:translateY(18px) scale(.94)}}
+button.opt{transition:transform .12s,filter .12s,box-shadow .2s;box-shadow:0 6px 0 rgba(0,0,0,.28)}
+button.opt:hover{filter:brightness(1.12)}
+button.opt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.opt.right{animation:rightpulse 1s ease-in-out 2}
+@keyframes rightpulse{50%{transform:scale(1.03);box-shadow:0 0 0 6px rgba(255,210,90,.45)}}
+.pb{transform-origin:left}
+#view.anim .pb{animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes pulse{to{transform:scale(1.12)}}
+.clock.low{animation:pulse .5s ease-in-out infinite alternate}
+.bar{height:10px}.bar i{border-radius:10px;background:#22c55e}
+/* natija kartasi */
+.res{text-align:center;position:relative;overflow:hidden}
+.res.good{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18),0 18px 44px rgba(22,163,74,.2)}
+.res.bad{border-color:var(--no)}
+#view.anim .res.bad{animation:shake .5s both}
+.bigic{width:84px;height:84px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.good .bigic{background:#16a34a}.bad .bigic{background:var(--no)}
+.bigic svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.bigic path{stroke-dasharray:40;animation:dash .5s .35s ease-out both}
+@keyframes dash{from{stroke-dashoffset:40}}
+@keyframes shake{10%,50%,90%{transform:translateX(-7px)}30%,70%{transform:translateX(7px)}}
+.rank{display:inline-flex;gap:4px;align-items:center;font-weight:800}.rk-up{color:var(--okc)}.rk-dn{color:var(--no)}
+.flame{display:inline-block;animation:flame .9s ease-in-out infinite alternate}
+@keyframes flame{to{transform:scale(1.2) rotate(6deg)}}
+.big3{animation:pop .5s .2s cubic-bezier(.2,1.6,.4,1) both}
+/* kutish */
+.dots{display:inline-flex;gap:6px;margin-top:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--pr);animation:dot 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+.wait{text-align:center;padding:18px 20px}
+.wait .ab{width:84px;height:84px;font-size:38px;margin:0 auto 8px;display:flex;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.lobby{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:center;text-align:center;padding:6px 0 16px}
+.lobby .pin{font-size:clamp(40px,12vw,68px);font-weight:900;letter-spacing:.14em;color:var(--pr);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(79,134,232,.35);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.lobby .qrb{background:#fff;padding:12px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:pop .6s .1s cubic-bezier(.2,1.4,.4,1) both;min-width:60px;min-height:60px}
+.lobby .qrb img,.lobby .qrb canvas{display:block}
+.chip.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+/* reyting */
+.lb div{position:relative;overflow:hidden}
+.lb div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:linear-gradient(90deg,rgba(79,134,232,.24),rgba(79,134,232,.03));transform-origin:left;pointer-events:none}
+.lb div>*{position:relative}
+#view.anim .lb div{animation:rowin .5s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i,0)*80ms)}
+#view.anim .lb div::before{animation:growx .9s .2s both}
+@keyframes rowin{from{opacity:0;transform:translateX(-24px)}}
+.podwrap{position:relative;padding-top:34px;overflow:hidden}
+.rays{position:absolute;left:50%;top:-60px;width:460px;height:460px;margin-left:-230px;background:repeating-conic-gradient(from 0deg,rgba(255,210,90,.2) 0 10deg,transparent 10deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);animation:spin 26s linear infinite;pointer-events:none}
+.pod{position:relative}.pod .p1{animation-delay:.5s}.pod .p2{animation-delay:.25s}.pod .p3{animation-delay:0s}
+.crown{display:block;margin:-34px auto 2px;width:32px;height:32px;fill:#ffd25a;stroke:#b8860b;stroke-width:1;stroke-linejoin:round;animation:bob 1.8s ease-in-out infinite}
+/* taqdimot */
+.sprog{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.12);z-index:6;pointer-events:none}
+.sprog i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#ffd25a);animation:sgrow .5s ease-out both}
+@keyframes sgrow{from{width:var(--from,0%)}}
+.slide-content.go-n{animation:slin-n .42s cubic-bezier(.2,.8,.2,1) both}
+.slide-content.go-p{animation:slin-p .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slin-n{from{opacity:0;transform:translateX(7%) scale(.985)}}
+@keyframes slin-p{from{opacity:0;transform:translateX(-7%) scale(.985)}}
+.slide-thumb:hover{transform:translateX(3px)}
+.presentation-stage{box-shadow:0 18px 50px rgba(0,0,0,.35)}
+html:fullscreen body.teacher-presentation .slide-navigator,html:fullscreen body.teacher-presentation .presenter-main>p{display:none}
+html:fullscreen body.teacher-presentation .presenter-layout{display:block}
+html:fullscreen body.teacher-presentation .presentation-stage{height:100dvh;border-radius:0;border:0}
+body:not(.presenter-mode) .es-room-code{left:auto;right:70px;top:calc(12px + env(safe-area-inset-top,0px))}
+body:not(.presenter-mode) .es-menu-trigger{display:none}
+/* reaksiyalar */
+.fl{position:fixed;bottom:80px;font-size:clamp(28px,5vw,46px);z-index:250;pointer-events:none;animation:flup 2.8s cubic-bezier(.2,.7,.3,1) forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+@keyframes flup{0%{transform:translateY(0) scale(.4);opacity:0}12%{opacity:1;transform:translateY(-40px) scale(1.15)}100%{transform:translateY(-62vh) translateX(var(--dx,0)) scale(1);opacity:0}}
+.es-dock{position:fixed;z-index:126;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;gap:7px;align-items:center}
+.es-dock>button{margin:0;width:44px;height:44px;padding:0;border-radius:14px;background:#14243bef;border:1px solid #ffffff45;font-size:20px;position:relative;box-shadow:0 5px 18px #0004}
+.es-dock .nb{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;font-style:normal}
+.es-dock>button.pulse{animation:pulse .6s infinite alternate}
+.rtray{display:none;position:absolute;top:54px;left:0;gap:2px;padding:4px 6px;border-radius:16px;background:#081426ef;border:1px solid #ffffff35;backdrop-filter:blur(10px)}
+.rtray.open{display:flex;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+.rtray button{width:40px;height:40px;font-size:22px;background:transparent;border:0;box-shadow:none;margin:0;padding:0}
+.rtray button:active{transform:scale(1.5)}
+#confBadge{position:fixed;z-index:128;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#f59e0b;color:#1b1303;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 6px 22px #0006;animation:confp .7s infinite alternate}
+@keyframes confp{to{box-shadow:0 0 0 8px rgba(245,158,11,.3)}}
+.es-menu-trigger[data-n]::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+/* so'rov va savollar paneli */
+#sheet{position:fixed;inset:0;z-index:170;display:flex;align-items:flex-end;justify-content:flex-end}
+#sheet .shade{position:absolute;inset:0;background:rgba(2,8,23,.55);backdrop-filter:blur(4px);animation:fade .2s}
+#sheet .sbox{position:relative;width:min(440px,100%);max-height:86dvh;overflow:auto;background:#0f1b30;color:#f1f5f9;border:1px solid #475569aa;border-radius:20px 20px 0 0;padding:14px 16px 22px;animation:sheetup .3s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:760px){#sheet{align-items:stretch}#sheet .sbox{max-height:none;height:100%;border-radius:20px 0 0 20px;animation:slide .3s cubic-bezier(.2,.9,.3,1)}}
+@keyframes sheetup{from{transform:translateY(100%)}}
+#sheet header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#sheet .stabs{display:flex;gap:6px;flex:1}
+#sheet .stabs button{margin:0;flex:1;background:#1b2b43;border:1px solid #40516a;color:#e2e8f0;padding:10px 6px;font-size:14px}
+#sheet .stabs button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+#sheet input{background:#0b1424;color:#fff;border-color:#40516a}
+#sheet h3{color:#f8fafc}
+#sheet button.pl{color:#f1f5f9;background:#14233a!important;border-color:#40516a}
+#sheet .pl i{background:#3b82f6;opacity:.5;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#sheet .pl.on{border-color:#fbbf24}
+#sheet .ask{border-color:#334155}
+#sheet .ask small,#sheet .mu{color:#94a3b8}
+#sheet button.up{color:#f1f5f9;border-color:#475569}
+#sheet button.up.on{background:#2563eb!important}
+#sheet button.s{color:#e2e8f0;border-color:#475569}
+.kinds{display:flex;gap:6px;margin:4px 0}
+.kinds button{flex:1;margin:0;background:#1b2b43;color:#e2e8f0;border:1px solid #40516a}
+.kinds button.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.presets button{margin:0;padding:6px 12px;font-size:12px;background:#1b2b43;color:#e2e8f0;border:1px solid #40516a;border-radius:999px}
+.ask .kd{font-style:normal}
+@media(min-width:701px){body.teacher-presentation .slide-navigator{margin-top:54px;max-height:calc(76vh - 54px)}}
+</style><meta name="theme-color" content="#0b2545"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2545'/%3E%3Cpath d='M36 8L16 36h14l-2 20 20-28H34z' fill='%23ffd25a'/%3E%3C/svg%3E"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><button id="burger" aria-label="Menyu" onclick="openMenu()"><span></span><span></span><span></span></button><main id="app"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -201,7 +341,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function rid(){var v;try{v=localStorage.getItem('eid');if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem('eid',v)}}catch(e){}return v||Math.random().toString(36).slice(2,10)}
 let asks=[],votes=[],pvotes=[],pending={},qaKind='ask',db=null,me={id:rid(),name:''},S=null,code='',role='',players=[],answers=[],unsubs=[],loc=null,seenQ=-1,seenAt=0,tab='class',tick=null,revealed=-1,pages=[],avI=-1,mode=null,step='land',pinOk=null,pinType='',detail=false,adv=-1,tsec=30,qtext='',mix={q:true,v:true},kickArm='',clsSlides=[],clsImgs=null;
 const PAL=['#1e3a8a','#0f766e','#a16207','#7f1d1d','#4338ca','#be123c','#334155','#15803d'],BASE=location.origin+location.pathname;let dl=null,rsm=false,KEY=null;
-let presenterMenuOpen=false,inkTool='none',activeInk=null,inkLastWrite=0,inkCanvasReady=false,inkColor='#e53935',inkWidth=.006,inkRedo={},freeBrowse=false,roomIdleAt=Date.now(),roomLastWrite=0,idleWarned=false,idleTick=null,swipeStart=null;
+let presenterMenuOpen=false,inkTool='none',activeInk=null,inkLastWrite=0,inkCanvasReady=false,inkColor='#e53935',inkWidth=.006,redoStack=[],classDomKey='',idleSince=Date.now(),idleTimer=null;
 const saveSess=()=>{try{localStorage.setItem('es',JSON.stringify({code,role,name:me.name}))}catch(e){}},clearSess=()=>{try{localStorage.removeItem('es')}catch(e){}};
 const nm=(ans,c,ok)=>{const n=players.filter(p=>{const a=ans.find(x=>x.p==p.id);return a&&((a.c===c)==!!ok)}).map(p=>esc(p.name));return n.length?'<span class="uc">'+n.join(', ')+'</span>':'—'};
 const CFG=(()=>{try{return JSON.parse(localStorage.getItem('cfg')||'{}')||{}}catch(e){return{}}})(),lget=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return[]}},lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -210,7 +350,7 @@ const applyCfg=()=>{if(/^#[0-9a-f]{6}$/i.test(CFG.c||''))document.documentElemen
 const brand=()=>{const h=app.querySelector('h1');if(!h||h.dataset.b)return;h.dataset.b=1;const ok=String(CFG.logo||'').startsWith('data:image/png;base64,');if(CFG.n||ok)h.innerHTML=(ok?'<img class="logo" alt="" src="'+CFG.logo.replace(/[^A-Za-z0-9+=,:;\/]/g,'')+'"> ':'')+esc(CFG.n||'EDU SMART')};
 new MutationObserver(brand).observe(app,{childList:true});
 const beep=(f,d,t)=>{try{if(CFG.mute)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
-const podium=()=>{const l=lbData().slice(0,3);if(!l.length)return'';const o=[l[1],l[0],l[2]],k=[2,1,3];return '<div class="pod">'+o.map((p,i)=>p?`<div class="p${k[i]}"><b>${k[i]}</b>${esc(p.n)}<br>${p.s}</div>`:'<div></div>').join('')+'</div>'};
+const podium=()=>{const l=lbData().slice(0,3);if(!l.length)return'';const o=[l[1],l[0],l[2]],k=[2,1,3];return '<div class="podwrap"><div class="rays"></div><div class="pod">'+o.map((p,i)=>p?`<div class="p${k[i]}">${k[i]==1?CROWN:''}<b>${k[i]}</b>${esc(p.n)}<br><span data-cu="${p.s}" data-k="pod${k[i]}${esc(p.id)}">${p.s}</span></div>`:'<div style="background:none;animation:none"></div>').join('')+'</div></div>'};
 function saveLib(t){const L=lget('lib').filter(x=>x.t!=t);L.unshift({n:qname+' · '+new Date().toLocaleDateString('uz'),t});lset('lib',L.slice(0,20))}
 const libHtml=()=>{const L=lget('lib');return L.length?"<p class='mu'>Saqlangan testlar:</p>"+L.map((x,i)=>`<div class='lib'><button class='s' onclick='useLib(${i})'>${esc(x.n)}</button><button class='s dz' onclick='delLib(${i})'>✕</button></div>`).join(''):''};
 function useLib(i){const x=lget('lib')[i];if(!x)return;$('#qz').value=x.t;$('#qz').hidden=false;cntQ()}
@@ -221,13 +361,13 @@ function resetCfg(){['n','c','logo','mute'].forEach(k=>delete CFG[k]);lset('cfg'
 function setHtml(){return `<div class='card'><h2>Sozlamalar</h2><p class='mu'>Universitet nomi</p><input id='cn' maxlength='40' value='${esc(CFG.n||'')}' placeholder='Masalan: TATU'><p class='mu'>Asosiy rang</p><input id='cc' type='color' value='${esc(CFG.c||'#123b7a')}' style='height:48px;padding:4px'><p class='mu'>Logotip (rasm)</p><input id='cl' type='file' accept='image/*'><label class='sw'><span>Tovushlar</span><input type='checkbox' id='cm' ${CFG.mute?'':'checked'}><i class='tg'></i></label><button onclick='saveCfg()'>Saqlash</button><button class='s' onclick='resetCfg()'>Asliga qaytarish</button></div>`}
 function histHtml(){const H=lget('hist');return `<div class='card'><h2>Test tarixi</h2>${H.length?H.map(h=>`<p><b>${esc(new Date(h.d).toLocaleString('uz'))}</b> · ${+h.n||0} ta talaba · ${+h.q||0} savol<br><span class='mu'>${esc((h.top||[]).join(' · '))}</span><br><span class='mu'>Davomat: ${esc((h.att||[]).join(', '))}</span></p>`).join(''):"<p class='mu'>Hozircha bo‘sh.</p>"}</div><button class='s' onclick="step='land';home()">← Orqaga</button>`}
 const endBtn=()=>(S&&S.qs?'<button class="s" onclick="csvExport()">⬇ Natijalar (CSV)</button>':'');
-async function endS(){try{await upd({ended:true,endedAt:Date.now(),liveInk:null,laser:null});clearSess();return true}catch(e){alertMsg('Xona yakunlanmadi: '+(e.message||'internet yoki ruxsatni tekshiring'));return false}}
-function ask(text,yes,fn){closeAsk();const d=document.createElement('div');d.id='ask';d.innerHTML=`<div class="box" role="alertdialog" aria-modal="true"><p>${text}</p><div class="two"><button class="s" onclick="closeAsk()">Bekor qilish</button><button class="d">${yes}</button></div></div>`;d.querySelector('.d').onclick=()=>{closeAsk();Promise.resolve(fn()).catch(e=>alertMsg(e.message||'Amal bajarilmadi'))};document.body.appendChild(d);d.querySelector('.s').focus()}
+async function endS(){try{await upd({ended:true,endedAt:Date.now(),liveInk:null,laser:null})}catch(e){alertMsg('Xonani yakunlab bo‘lmadi: '+(e.message||'internet yoki ruxsatni tekshiring'));return false}if(S&&S.type==='class')try{await db.doc(`sessions/${code}/pages`).delete()}catch(e){}clearSess();return true}
+function ask(text,yes,fn){closeAsk();const d=document.createElement('div');d.id='ask';d.innerHTML=`<div class="box" role="alertdialog" aria-modal="true"><p>${text}</p><div class="two"><button class="s" onclick="closeAsk()">Bekor qilish</button><button class="d">${yes}</button></div></div>`;d.querySelector('.d').onclick=()=>{closeAsk();fn()};document.body.appendChild(d);d.querySelector('.s').focus()}
 function closeAsk(){const d=$('#ask');if(d)d.remove()}
-function askEnd(){ask('Darsni yakunlaysizmi? Barcha talabalar xonadan chiqariladi.','Ha, yakunlash',async()=>{if(await endS())goHome()})}
-function askBack(){ask('Xonadan chiqilsa, dars barcha uchun yakunlanadi. Davom etasizmi?','Ha, chiqish',async()=>{if(!await endS())return;goHome();mode='class';step='choose';home()})}
-function askLeave(){if(role==='host'){ask('Xonadan chiqsangiz, dars barcha uchun yakunlanadi.','Darsni yakunlash',async()=>{if(await endS())goHome()});return}ask('Xonadan chiqasizmi?','Ha, chiqish',async()=>{try{await db.doc(`sessions/${code}/players/${me.id}`).delete();goHome()}catch(e){alertMsg('Chiqib bo‘lmadi. Internetni tekshiring va qayta urinib ko‘ring.')}})}
-function toolbar(){let t=$('#tools');if(!t){t=document.createElement('div');t.id='tools';app.appendChild(t)}if(S&&S.type==='class'){t.innerHTML='';t.hidden=true;return}t.hidden=false;put(t,!S||S.ended?'':role=='host'?'<div class="two"><button class="s" onclick="askBack()">← Orqaga</button><button class="d" onclick="askEnd()">Yakunlash</button></div>':'<div class="two"><button class="s" onclick="askLeave()">Chiqish</button></div>')}
+function askEnd(){ask('Xonani yakunlaysizmi? Barcha qatnashchilar uchun uzatish to‘xtaydi.','Ha, yakunlash',async()=>{if(await endS())goHome()})}
+function askBack(){ask('Orqaga qaytsangiz, bu xona yopiladi. Davom etasizmi?','Ha, qaytish',async()=>{const quiz=S&&S.type=='quiz';if(!await endS())return;goHome();if(quiz){mode='quiz';const x=lget('lib')[0];if(x&&!qtext)qtext=x.t;step=qtext?'host2':'choose'}else{mode='class';step='choose'}home()})}
+function askLeave(){if(role==='host'){ask('Xonadan chiqish barcha uchun darsni yakunlaydi. Davom etasizmi?','Ha, chiqish',async()=>{if(await endS())goHome()});return}ask('Xonadan chiqasizmi?','Ha, chiqish',async()=>{try{await db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){alertMsg('Chiqishda xatolik: '+(e.message||'qayta urinib ko‘ring'));return}goHome()})}
+function toolbar(){if(S&&S.type==='class'){const old=$('#tools');if(old)old.remove();return}let t=$('#tools');if(!t){t=document.createElement('div');t.id='tools';app.appendChild(t)}put(t,!S||S.ended?'':role=='host'?'<div class="two"><button class="s" onclick="askBack()">← Orqaga</button><button class="d" onclick="askEnd()">Yakunlash</button></div>':'<div class="two"><button class="s" onclick="askLeave()">Chiqish</button></div>')}
 const qHead=run=>`<div class="qhead"><span>Savol ${S.q+1}/${S.qs.length}</span>${run?'<span class="clock">⏱ <b id="tm2"></b></span>':''}</div>${run?'<div class="bar"><i id="bar"></i></div>':''}`;
 function medal(mine,q){if(!mine||mine.c!==q.c)return'';const r=answers.filter(a=>a.q==S.q&&a.c===q.c&&players.some(p=>p.id==a.p)).sort((a,b)=>a.ms-b.ms).findIndex(a=>a.p==me.id);return r>=0&&r<3?'<p class="medal">'+['🥇 Eng tez javob: 1-o‘rin','🥈 Tezlik bo‘yicha 2-o‘rin','🥉 Tezlik bo‘yicha 3-o‘rin'][r]+'</p>':''}
 function hardHtml(){const n=players.length;if(!n)return'';const L=S.phase=='q'?S.q:S.q+1;
@@ -241,7 +381,7 @@ function pickAv(i){avI=avI==i?-1:i;document.querySelectorAll('#av button').forEa
 const SAMPLE_SL="Kirish\nBugungi mavzu: Veb texnologiyalar asoslari\n---\nHTML nima?\nSaytning tuzilmasini belgilovchi tilni ko‘rib chiqamiz.\n---\nXulosa\nSavollar va test.";
 const SAMPLE_Q="HTML nima?\nDasturlash tili\n*Belgilash tili\nMa’lumotlar bazasi\nOperatsion tizim\n\nCSS nima uchun kerak?\n*Sahifani bezash uchun\nBaza yaratish uchun\nServer yozish uchun\nTarmoq ulash uchun";
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const IC={screen:svg('M3 4h18v12H3zM12 16v4M8 20h8'),bolt:svg('M13 2L4 14h7l-1 8 9-12h-7z'),plus:svg('M12 5v14M5 12h14'),enter:svg('M10 17l5-5-5-5M15 12H3M14 3h6v18h-6')};
+const IC={screen:svg('M3 4h18v12H3zM12 16v4M8 20h8'),bolt:svg('M13 2L4 14h7l-1 8 9-12h-7z'),plus:svg('M12 5v14M5 12h14'),enter:svg('M10 17l5-5-5-5M15 12H3M14 3h6v18h-6')};const H1='<h1><span class="mk">'+IC.bolt+'</span> EDU SMART</h1>';
 const dropHtml=(id,inp,fn)=>`<label class="drop" id="${id}" for="${inp}" tabindex="0" onkeydown="if(event.key=='Enter')$('#${inp}').click()" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="${fn}">${svg('M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3')}<b>Faylni tashlang yoki tanlang</b></label>`;
 /* tillar: uz (asl), ru, en */
 let lang='uz';try{lang=localStorage.getItem('lang')||'uz'}catch(e){}
@@ -417,30 +557,54 @@ Javoblar kaliti bu qurilmada yo‘q.|Ключ ответов не найден �
 🥉 Tezlik bo‘yicha 3-o‘rin|🥉 3-е место по скорости|🥉 3rd fastest
 Eng ko‘p xato qilingan savollar|Вопросы с наибольшим числом ошибок|Most missed questions
 {}% xato|{}% ошибок|{}% wrong
-/ {} · Jami:|/ {} · Всего:|/ {} · Total:`;
+/ {} · Jami:|/ {} · Всего:|/ {} · Total:
+XONA|КОМНАТА|ROOM
+QR / Kod|QR / Код|QR / Code
+Rang|Цвет|Colour
+Qalinlik|Толщина|Width
+{} / {} · Talabalarga uzatilmoqda|{} / {} · Идёт трансляция|{} / {} · Live to students
+{} / {} · Mustaqil ko‘rish|{} / {} · Свободный просмотр|{} / {} · Browsing freely
+{}-slayd|Слайд {}|Slide {}
+● Jonli|● В эфире|● Live
+Slayd|Слайд|Slide
+Xonaga ulanish|Подключение к комнате|Join the room
+Talabalar ushbu kodni kiritishi yoki QR-kodni skanerlashi mumkin.|Студенты могут ввести этот код или отсканировать QR.|Students can enter this code or scan the QR.
+Havolani nusxalash|Копировать ссылку|Copy link
+Xona havolasi nusxalandi.|Ссылка скопирована.|Link copied.
+Mavzu tushunarlimi?|Тема понятна?|Is the topic clear?
+Dars qanday bo‘ldi?|Как прошло занятие?|How was the lesson?
+Tanaffus kerakmi?|Нужен перерыв?|Need a break?
+Reaksiya|Реакция|Reaction
+Mavzu|Тема|Theme
+Ustoz sizni xonadan chiqardi.|Преподаватель удалил вас из комнаты.|The teacher removed you.
+Ishtirokchi xonadan chiqarildi.|Участник удалён из комнаты.|Participant removed.
+Chizma saqlanmadi. Internetni tekshiring.|Рисунок не сохранён. Проверьте интернет.|Drawing not saved. Check your internet.
+To‘liq ekrandan chiqish|Выйти из полного экрана|Exit full screen
+O‘chirish|Удалить|Delete
+Oldingi o‘ringacha: {} ball|До следующего места: {} б.|{} points to the next place`;
 const EXACT={},PATS=[];
 DICT.split('\n').forEach(l=>{const [u,r,e]=l.split('|'),k=u.trim(),v=[r,e];if(k.includes('{}'))PATS.push([new RegExp('^'+k.split('{}').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.+?)')+'$'),v]);else EXACT[k]=v});
 function tr(s){if(lang=='uz')return s;const k=s.trim();if(!k)return s;const i=lang=='ru'?0:1;let v=EXACT[k]&&EXACT[k][i];
  if(!v)for(const[re,o]of PATS){const m=k.match(re);if(m){let n=1;v=o[i].replace(/\{\}/g,()=>m[n++]);break}}
  return v?s.replace(k,()=>v):s}
 /* foydalanuvchi yozgan matn tarjima qilinmaydi */
-const SKIP='script,style,textarea,.uc,.ot,.cn,.slide h2,.slide>div,.ask span,.pl span:first-child,.lib button:first-child,.lb div>span:first-child,.pod';
+const SKIP='script,style,textarea,.thumb-preview,.slide-content,.uc,.ot,.cn,.slide h2,.slide>div,.ask span,.pl span:first-child,.lib button:first-child,.lb div>span:first-child,.pod';
 function trNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;if(n.nodeValue!==n._out)n._src=n.nodeValue;const o=tr(n._src);n._out=o;if(n.nodeValue!==o)n.nodeValue=o}
 function trAttr(e){for(const a of['placeholder','aria-label']){const v=e.getAttribute(a);if(v==null)continue;e._a=e._a||{};const c=e._a[a]&&e._a[a].out===v?e._a[a]:{src:v};c.out=tr(c.src);e._a[a]=c;if(v!==c.out)e.setAttribute(a,c.out)}}
 function trTree(r){if(r.nodeType==3)return trNode(r);if(r.nodeType!=1)return;trAttr(r);r.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr);const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())trNode(n)}
 new MutationObserver(ms=>ms.forEach(m=>{if(m.type=='characterData')trNode(m.target);else m.addedNodes.forEach(trTree)})).observe(document.body,{childList:true,subtree:true,characterData:true});
-function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;trTree(document.body);document.querySelectorAll('#menu .seg button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));if(S&&S.type==='class')draw()}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;trTree(document.body);document.querySelectorAll('#menu .seg button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));if(S&&S.type==='class'){draw();drawQA()}}
 document.documentElement.lang=lang;
 /* menyu */
 function openMenu(){closeMenu();const m=document.createElement('div');m.id='menu';
- m.innerHTML=`<div class="shade" onclick="closeMenu()"></div><nav aria-label="Menyu"><button class="s close" aria-label="Yopish" onclick="closeMenu()">✕</button><b>Til</b><div class="seg">${[['uz','O‘zbek'],['ru','Русский'],['en','English']].map(x=>`<button data-l="${x[0]}" class="${lang==x[0]?'on':''}" onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div>${role?'':`<button class="item" onclick="goMenu('set')">Sozlamalar</button><button class="item" onclick="goMenu('hist')">Tarix</button><button class="item" onclick="goMenu('land')">Bosh sahifa</button>`}</nav>`;
+ m.innerHTML=`<div class="shade" onclick="closeMenu()"></div><nav aria-label="Menyu"><button class="s close" aria-label="Yopish" onclick="closeMenu()">✕</button><b>Til</b><div class="seg">${[['uz','O‘zbek'],['ru','Русский'],['en','English']].map(x=>`<button data-l="${x[0]}" class="${lang==x[0]?'on':''}" onclick="setLang('${x[0]}')">${x[1]}</button>`).join('')}</div>${role?'':`<button class="item" onclick="goMenu('set')">Sozlamalar</button><button class="item" onclick="goMenu('hist')">Tarix</button><button class="item" onclick="goMenu('land')">Bosh sahifa</button>`}<button class="item" onclick="toggleSnd(this)"><span>${CFG.mute?'🔇':'🔊'}</span> Tovushlar</button><button class="item" onclick="cycleTheme()"><span>◐</span> Mavzu</button></nav>`;
  document.body.appendChild(m);$('#menu .close').focus()}
 function closeMenu(){const m=$('#menu');if(m)m.remove()}
 function goMenu(s){closeMenu();mode=null;step=s;home()}
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeMenu()});
 /* kirish animatsiyasi */
 function intro(){const d=document.createElement('div');d.id='intro';const name=String(CFG.n||'EDU SMART');
- d.innerHTML=`<div class="ring">${IC.bolt}</div><div class="word uc">${[...name].map((c,i)=>`<i style="animation-delay:${.35+i*.07}s">${c==' '?'&nbsp;':esc(c)}</i>`).join('')}</div><p>Interaktiv ta‘lim platformasi</p>`;
+ d.innerHTML=`<div class="ring">${IC.bolt}<div class="orbit"><i></i><i></i></div></div><div class="word uc">${[...name].map((c,i)=>`<i style="animation-delay:${.35+i*.07}s">${c==' '?'&nbsp;':esc(c)}</i>`).join('')}</div><p>Interaktiv ta‘lim platformasi</p><div class="loadbar"><i></i></div>`;
  const end=()=>{if(d._end)return;d._end=1;d.classList.add('out');document.body.classList.add('enter');setTimeout(()=>d.remove(),450);setTimeout(()=>document.body.classList.remove('enter'),1600)};
  d.onclick=end;document.body.appendChild(d);setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?300:2200)}
 /* Firebase Realtime Database adapteri — native JSON tree */
@@ -456,7 +620,7 @@ async function initDb(){const cfg=window.FB_CONFIG||{};if(!cfg.apiKey||!cfg.data
  const doc=p=>{const[c,id]=split(p),r=R.ref(c+'/'+id);return{
   get:async()=>dsnap(id,(await r.once('value')).val()),
   set:v=>r.set(v),
-  update:async v=>{const snap=await r.once('value');if(!snap.exists())throw new Error('Xona topilmadi yoki yopilgan');await r.update(v)},
+  update:async v=>{const x=await r.transaction(cur=>cur&&typeof cur==='object'?Object.assign({},cur,v):cur);if(!x.committed||!x.snapshot.val())throw new Error('Yozish rad etildi yoki hujjat topilmadi')},
   delete:()=>r.remove(),
   onSnapshot:cb=>{const h=s=>cb(dsnap(id,s.val()));r.on('value',h,warn);return()=>r.off('value',h)}}};
  const collection=p=>{const r=R.ref('c/'+p.split('/').filter(Boolean).join('/')),snap=s=>{const o=s.val()||{};return{docs:Object.keys(o).sort().map(k=>dsnap(k,o[k]))}};return{
@@ -470,17 +634,77 @@ async function ensureTeacher(){
  catch(e){alertMsg(e.code==='auth/popup-closed-by-user'?'Google orqali kirish bekor qilindi.':'Google orqali kirishda xatolik: '+(e.code||e.message));return false}
 }
 const webDownload={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}};
+/* ===== EDU SMART V5: effektlar, reaksiyalar, so‘rov paneli ===== */
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
+const vib=p=>{try{if(!CFG.mute&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',CRS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',CROWN='<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l1-11-5 4-5-8-5 8-5-4z"/></svg>';
+let lastShown=-1,lastPct=0,chipSeen=new Set(),reactsReady=false,rSeen={},reactsData=[],lastPollId='',sheetOpen=false,sheetTab='poll',trayOpen=false,qaSeenN=0,lastTickN=-1,qrCache=null,cuDone=new Set(),CP=[],craf=0,rLast=0;
+let th='';try{th=localStorage.getItem('theme')||''}catch(e){}if(th)document.documentElement.dataset.theme=th;
+{const f=document.createElement('div');f.id='fx';f.innerHTML='<i></i><i></i><i></i>';document.body.prepend(f)}
+/* konfetti */
+function confetti(n,o){if(RM())return;o=o||{};let c=$('#cfx');if(!c){c=document.createElement('canvas');c.id='cfx';document.body.appendChild(c)}
+ const d=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(innerWidth*d)){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d)}
+ const cols=o.colors||['#ffd25a','#4f86e8','#34d399','#f472b6','#fb923c','#a78bfa'];
+ for(let i=0;i<n;i++){const a=(o.angle==null?-Math.PI/2:o.angle)+(Math.random()-.5)*(o.spread==null?Math.PI*2:o.spread),v=(o.power||11)*d*(.4+Math.random()*.8);
+  CP.push({x:(o.x==null?.5:o.x)*c.width,y:(o.y==null?.4:o.y)*c.height,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:(6+Math.random()*7)*d,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[i%cols.length],t:0,o:Math.random()<.25})}
+ if(!craf)craf=requestAnimationFrame(cstep)}
+function cstep(){const c=$('#cfx');if(!c){craf=0;CP=[];return}const x=c.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1);x.clearRect(0,0,c.width,c.height);
+ CP=CP.filter(p=>p.t<150&&p.y<c.height+60);
+ for(const p of CP){p.t++;p.vy+=.32*d;p.vx*=.992;p.vy*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.min(1,(150-p.t)/40);x.fillStyle=p.c;if(p.o){x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+ if(CP.length)craf=requestAnimationFrame(cstep);else{craf=0;c.remove()}}
+function confettiBig(){confetti(110,{x:.12,y:.7,angle:-1.15,spread:.9,power:15});confetti(110,{x:.88,y:.7,angle:-Math.PI+1.15,spread:.9,power:15});setTimeout(()=>confetti(150,{y:.28,spread:6.28,power:12}),260)}
+/* raqamlar sanash animatsiyasi */
+function fx(root){(root||document).querySelectorAll('[data-cu]').forEach(e=>{const k=e.dataset.k;if(k&&cuDone.has(k))return;if(k)cuDone.add(k);const to=+e.dataset.cu||0,pre=e.dataset.pre||'',t0=performance.now(),ms=RM()?0:900;if(!ms||!e.firstChild)return;e.firstChild.nodeValue=pre+0;const f=t=>{const q=Math.min(1,(t-t0)/ms),v=Math.round(to*(1-Math.pow(1-q,3)));if(e.firstChild)e.firstChild.nodeValue=pre+v;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+/* ripple */
+document.addEventListener('pointerdown',e=>{if(RM())return;const b=e.target.closest&&e.target.closest('.tile,.go,.opt,.wide,.big2,#sheet .sbox button,.es-nav-student button');if(!b||b.disabled)return;b.classList.add('rpl');const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,sp=document.createElement('span');sp.className='rp';sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
+/* slayd o‘tish animatsiyasi */
+function slideFx(el,i){const sc=el.querySelector('.slide-content');if(sc&&lastShown>=0&&lastShown!==i&&!RM())sc.classList.add(i>lastShown?'go-n':'go-p');lastShown=i}
+const chipFresh=id=>{if(chipSeen.has(id))return'';chipSeen.add(id);return' pop'};
+function lobbyFx(){const h=$('#lobbyQr');if(!h)return;if(!qrCache){qrCache=document.createElement('div');try{new QRCode(qrCache,{text:BASE+'#'+code,width:168,height:168})}catch(e){qrCache.textContent=BASE+'#'+code}}h.appendChild(qrCache)}
+function toggleSnd(b){CFG.mute=!CFG.mute;lset('cfg',CFG);b.firstElementChild.textContent=CFG.mute?'🔇':'🔊'}
+function cycleTheme(){const o=['','dark','light'],c=document.documentElement.dataset.theme||'',n=o[(o.indexOf(c)+1)%3];if(n)document.documentElement.dataset.theme=n;else delete document.documentElement.dataset.theme;try{localStorage.setItem('theme',n)}catch(e){}alertMsg(n==='dark'?'🌙':n==='light'?'☀️':'◐',1)}
+/* reaksiyalar */
+const REACT=['👍','❤️','🔥','👏','😮','❓'];
+function sendReact(e){const t=Date.now();if(role!=='stu'||!db||t-rLast<500)return;rLast=t;vib(12);floatEmoji(e);db.doc(`sessions/${code}/reacts/${me.id}`).set({p:me.id,n:me.name,e,at:t}).catch(()=>{})}
+function floatEmoji(e){if(RM()||document.querySelectorAll('.fl').length>14)return;const d=document.createElement('span');d.className='fl';d.textContent=e;d.style.left=(6+Math.random()*88)+'%';d.style.setProperty('--dx',(Math.random()*120-60)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+function onReacts(L){reactsData=L;const now=Date.now();L.forEach(x=>{const seen=rSeen[x.id]||0;if(x.at>seen){rSeen[x.id]=x.at;if(reactsReady&&x.id!==me.id&&now-x.at<5000&&REACT.includes(x.e))floatEmoji(x.e)}});reactsReady=true;confTick()}
+function confTick(){let b=$('#confBadge');if(role!=='host'||!S||S.type!=='class'){if(b)b.remove();return}const n=reactsData.filter(x=>x.e==='❓'&&Date.now()-x.at<60000).length;if(!n){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='confBadge';b.title='❓';document.body.appendChild(b)}const t='❓ '+n;if(b.textContent!==t)b.textContent=t}
+/* so‘rov va savollar paneli */
+const PRE={uz:[['Mavzu tushunarlimi?','Ha, Qisman, Yo‘q'],['Dars qanday bo‘ldi?','A’lo, Yaxshi, O‘rtacha, Yomon'],['Tanaffus kerakmi?','Ha, Yo‘q']],ru:[['Тема понятна?','Да, Частично, Нет'],['Как прошло занятие?','Отлично, Хорошо, Средне, Плохо'],['Нужен перерыв?','Да, Нет']],en:[['Is the topic clear?','Yes, Partly, No'],['How was the lesson?','Great, Good, Okay, Poor'],['Need a break?','Yes, No']]};
+function preset(i){const p=(PRE[lang]||PRE.uz)[i];$('#pq').value=p[0];$('#po').value=p[1]}
+function qaShell(el){el.innerHTML=`<div class="shade" onclick="closeSheet()"></div><section class="sbox"><header><div class="stabs"><button id="tPoll" onclick="sheetT('poll')"><span aria-hidden="true">📊</span> So‘rov</button><button id="tQa" onclick="sheetT('qa')"><span aria-hidden="true">💬</span> Savol va fikrlar</button></div><button class="s x" aria-label="Yopish" onclick="closeSheet()">✕</button></header>
+<div id="sPoll"><div id="pollBox"></div>${role=='host'?`<div class="presets"><button onclick="preset(0)">Mavzu tushunarlimi?</button><button onclick="preset(1)">Dars qanday bo‘ldi?</button><button onclick="preset(2)">Tanaffus kerakmi?</button></div><input id="pq" maxlength="140" placeholder="Savol: Mavzu tushunarlimi?"><input id="po" maxlength="200" placeholder="Variantlar, vergul bilan: Ha, Qisman, Yo‘q"><button class="go" onclick="startPoll()">So‘rovni boshlash</button>`:''}</div>
+<div id="sQa" hidden>${role=='stu'?`<div class="kinds"><button id="kAsk" class="on" onclick="setKind('ask')">Savol</button><button id="kSay" onclick="setKind('say')">Fikr</button></div><input id="ai" maxlength="200" placeholder="Yozing…" onkeydown="if(event.key=='Enter')sendAsk()"><button class="go" onclick="sendAsk()">Yuborish</button>`:''}<div id="askBox"></div></div></section>`}
+function openSheet(t){if(!S||S.type!=='class')return;sheetTab=t||sheetTab;sheetOpen=true;presenterMenuOpen=false;const pm=$('#presenterMenu');if(pm)pm.classList.remove('open');let s=$('#sheet');if(!s){s=document.createElement('div');s.id='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');document.body.appendChild(s);qaShell(s)}sheetT(sheetTab);drawQA()}
+function sheetT(t){sheetTab=t;const s=$('#sheet');if(!s)return;$('#tPoll').classList.toggle('on',t=='poll');$('#tQa').classList.toggle('on',t=='qa');$('#sPoll').hidden=t!='poll';$('#sQa').hidden=t!='qa';if(t=='qa'){qaSeenN=asks.length;updateBadges()}}
+function closeSheet(){sheetOpen=false;const s=$('#sheet');if(s)s.remove()}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
+function paintPoll(){const pb=$('#pollBox');if(!pb)return;const p=S.poll;if(!p){put(pb,'<p class="mu">Hozircha so‘rov yo‘q.</p>');return}
+ const vs=pvotes.filter(v=>v.k==p.id&&players.some(x=>x.id==v.p)),tot=vs.length,mine=vs.find(v=>v.p==me.id),mk=p.id+'|'+p.open+'|'+role;
+ if(pb._mk!==mk){pb._mk=mk;pb._h=null;pb.innerHTML=`<h3 class="uc">${esc(p.q)}</h3>`+p.o.map((o,i)=>`<button class="pl" ${role=='stu'&&p.open?`onclick="pollVote(${i})"`:'disabled'}><i style="width:0%"></i><span class="uc">${esc(o)}</span><span class="pv"></span></button>`).join('')+'<p class="mu pt"></p>'+(role=='host'&&p.open?'<button class="s" onclick="closePoll()">So‘rovni yopish</button>':'');void pb.offsetWidth}
+ const bs=pb.querySelectorAll('.pl');p.o.forEach((o,i)=>{const b=bs[i];if(!b)return;const n=vs.filter(v=>v.c==i).length,pc=tot?Math.round(100*n/tot):0;b.firstChild.style.width=pc+'%';const pv=b.querySelector('.pv'),t=pc+'% · '+n;if(pv.textContent!==t)pv.textContent=t;b.classList.toggle('on',!!mine&&mine.c==i)});
+ const t=pb.querySelector('.pt'),tx=tot+' ta ovoz'+(p.open?'':' · yopilgan');if(t&&t.textContent!==tx&&t._src!==tx){t._src=tx;t.textContent=tx}}
+function asksHtml(){const vc={};votes.forEach(v=>{if(v.on)vc[v.a]=(vc[v.a]||0)+1});const L=asks.slice().sort((a,b)=>(vc[b.id]||0)-(vc[a.id]||0)||(b.at||0)-(a.at||0));
+ if(!L.length)return'<p class="mu">Hali hech kim yozmagan.</p>';
+ return L.map(a=>{const n=vc[a.id]||0,on=votes.some(v=>v.a==a.id&&v.p==me.id&&v.on),id=esc(a.id);return `<div class="ask"><div><b class="kd">${a.k=='say'?'💬':'❓'}</b> <span class="uc">${esc(a.t)}</span><small>${a.k=='say'?'Fikr':'Savol'} · ${esc(a.n||'')}</small></div><button class="up ${on?'on':''}" onclick="upvote('${id}')" aria-label="Ovoz berish">▲ ${n}</button>${role=='host'||a.p==me.id?`<button class="s x" onclick="delAsk('${id}')" aria-label="O‘chirish">✕</button>`:''}</div>`}).join('')}
+function updateBadges(){if(!S||S.type!=='class')return;const unread=Math.max(0,asks.length-(sheetOpen&&sheetTab=='qa'?asks.length:qaSeenN));
+ if(role==='host'){const t=$('#esMenuTrigger');if(t){if(unread)t.dataset.n=unread;else delete t.dataset.n}const c=$('#qaCnt');if(c)c.textContent=asks.length}
+ else{const b=$('#dockQa');if(b){let nb=b.querySelector('.nb');if(unread){if(!nb){nb=document.createElement('i');nb.className='nb';b.appendChild(nb)}nb.textContent=unread}else if(nb)nb.remove()}
+  const pbn=$('#dockPoll');if(pbn)pbn.classList.toggle('pulse',!!(S.poll&&S.poll.open&&!pvotes.some(v=>v.k==S.poll.id&&v.p==me.id)))}}
+function drawQA(){if(!S||S.type!=='class')return;
+ if(S.poll&&S.poll.id!==lastPollId){lastPollId=S.poll.id;if(role==='stu'&&S.poll.open&&!pvotes.some(v=>v.k==S.poll.id&&v.p==me.id)){beep(740,.12);vib(30);openSheet('poll');return}}
+ updateBadges();if(!sheetOpen)return;paintPoll();const ab=$('#askBox');if(ab)put(ab,asksHtml());if(sheetTab=='qa')qaSeenN=asks.length}
 home();intro();
 (async()=>{try{db=await initDb()}catch(e){console.error(e);db=null}dl=webDownload;
  try{const r=JSON.parse(localStorage.getItem('es')||'null'),h0=location.hash.slice(1);
   if(db&&r&&r.code&&(!h0||h0==r.code)){const d=await db.doc('sessions/'+r.code).get();
-   if(d.exists&&!d.data().ended){const session=d.data();const ownerOk=r.role!=='host'||session.ownerUid===me.id;const studentOk=r.role!=='stu'||(await db.doc(`sessions/${r.code}/players/${me.id}`).get()).exists;if(!ownerOk||!studentOk){clearSess()}else if(r.role=='host'&&Date.now()-(session.lastActiveAt||session.created||Date.now())>30*60*1000){await db.doc('sessions/'+r.code).update({ended:true,endedAt:Date.now()});clearSess()}else{code=r.code;role=r.role;me.name=r.name||'';mode=session.type==='class'?'class':'quiz';rsm=role=='stu';sub();if(role=='host')top_();else if(session.type==='class')mountStudentRoom();else{document.body.classList.remove('classroom-active','teacher-presentation','student-presentation');app.innerHTML='<h1>EDU SMART</h1><div id="view"></div><div id="qa"></div>'}return}}
+   if(d.exists&&!d.data().ended){code=r.code;role=r.role;me.name=r.name||'';rsm=role=='stu';sub();if(role=='host')top_();else app.innerHTML=H1+'<div id="view"></div><div id="qa"></div>';return}
    clearSess()}}catch(e){}if(!db){const m=$('#msg');if(m)m.textContent='Baza ulanmagan. config.js faylini tekshiring.'}
- if(location.hash.length>1){const c=location.hash.slice(1).replace(/[^a-z0-9]/gi,'').toUpperCase();if(db&&c.length==6){try{const d=await db.doc('sessions/'+c).get();if(d.exists&&!d.data().ended){pinOk=c;pinType=d.data().type;step='name';home();return}}catch(e){}}step='pin';home()}})();
+ if(location.hash.length>1){const c=location.hash.slice(1).replace(/\D/g,'');if(db&&c.length==6){try{const d=await db.doc('sessions/'+c).get();if(d.exists&&!d.data().ended){pinOk=c;pinType=d.data().type;step='name';home();return}}catch(e){}}step='pin';home()}})();
 
-const alertMsg=t=>{let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.remove(),3500)};
+const alertMsg=(t,ok)=>{let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.className=ok?'ok':'';e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.remove(),3500)};
 function seenTime(q,start){const k='seen'+code+'_'+q+'_'+start;try{const v=+localStorage.getItem(k);if(v)return v;localStorage.setItem(k,Date.now())}catch(e){}return Date.now()}
-function goHome(){document.body.classList.remove('student-presentation','teacher-presentation','presenter-mode','classroom-active');unsubs.forEach(f=>f());unsubs=[];clearInterval(tick);clearInterval(idleTick);S=null;code='';role='';mode=null;freeBrowse=false;loc=null;presenterMenuOpen=false;inkTool='none';clearSess();home()}
+function goHome(){document.body.classList.remove('student-presentation','teacher-presentation','presenter-mode');['.es-room-code','.es-menu-trigger','#esCodeModal','#confBadge','#sheet','.fl','#cfx'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.remove()));unsubs.forEach(f=>f());unsubs=[];clearInterval(tick);if(idleTimer)clearInterval(idleTimer);S=null;code='';role='';mode=null;step='land';loc=null;activeInk=null;presenterMenuOpen=false;classDomKey='';document.body.classList.remove('ink-active');clearSess();home()}
 /* nishonlar */
 function badges(id){if(!S||!S.qs)return[];const L=S.phase=='lobby'||S.phase=='q'?S.q:S.q+1,by={};answers.forEach(a=>{(by[a.q]=by[a.q]||[]).push(a)});
  let st=0,max=0,ok=0,fast=false,first=false;
@@ -491,11 +715,8 @@ function badges(id){if(!S||!S.qs)return[];const L=S.phase=='lobby'||S.phase=='q'
 const badgeHtml=id=>{const b=badges(id);return b.length?'<p>'+b.map(x=>'<span class="badge">'+x+'</span>').join('')+'</p>':''};
 const allBadges=()=>{const r=players.map(p=>({p,b:badges(p.id)})).filter(x=>x.b.length);return r.length?'<h2>Nishonlar</h2>'+r.map(x=>'<p><b>'+esc(x.p.name)+'</b> '+x.b.map(b=>'<span class="badge">'+b+'</span>').join('')+'</p>').join(''):''};
 /* savol-javob va so'rov (taqdimotda) */
-function qaShell(el){el.innerHTML=`<div class="card"><h2>So‘rov</h2><div id="pollBox"></div>${role=='host'?`<details><summary>Yangi so‘rov yaratish</summary><input id="pq" maxlength="140" placeholder="Savol: Mavzu tushunarlimi?"><input id="po" maxlength="200" placeholder="Variantlar, vergul bilan: Ha, Qisman, Yo‘q"><button onclick="startPoll()">So‘rovni boshlash</button></details>`:''}</div>
- <div class="card"><h2>Savol va fikrlar</h2>${role=='stu'?`<div class="chips"><button id="kAsk" class="on" onclick="setKind('ask')">Savol</button><button id="kSay" onclick="setKind('say')">Fikr</button></div><input id="ai" maxlength="200" placeholder="Yozing…" onkeydown="if(event.key=='Enter')sendAsk()"><button onclick="sendAsk()">Yuborish</button>`:''}<div id="askBox"></div></div>`}
 function setKind(k){qaKind=k;$('#kAsk').classList.toggle('on',k=='ask');$('#kSay').classList.toggle('on',k=='say')}
 function put(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
-function drawQA(){const el=$('#qa');if(el)el.innerHTML=''}
 const fail=()=>alertMsg('Yuborilmadi, qayta urinib ko‘ring.');
 async function sendAsk(){const i=$('#ai'),t=i.value.trim();if(!t)return;if(asks.filter(a=>a.p==me.id).length>=5){alertMsg('Bir vaqtda 5 tagacha yozish mumkin.');return}i.value='';
  try{await db.doc(`sessions/${code}/asks/${me.id}_${Date.now()}`).set({p:me.id,n:me.name,t,k:qaKind,at:Date.now()})}catch(e){i.value=t;fail()}}
@@ -512,7 +733,7 @@ function home(){
  const back=x=>`<button class="s" onclick="step='${x}';home()">← Orqaga</button>`;
  let b='';
  const card=(cls,ico,title,js)=>`<button class="tile ${cls}" onclick="${js}">${IC[ico]}<span><b>${title}</b></span></button>`;
- if(step=='land')b=`<div class="tiles">${card('t-class','screen','Taqdimot',"mode='class';step='choose';home()")}${card('t-quiz','bolt','Test',"mode='quiz';step='choose';home()")}</div><div class="row foot"><button class="s" onclick="mode=null;step='pin';home()">PIN-kod bilan qo‘shilish</button></div><p class="mu">O‘qituvchi xona yaratganda Google akkaunti orqali tasdiqlanadi. Talabalar PIN yoki QR orqali anonim kiradi.</p>`;
+ if(step=='land')b=`<div class="tiles">${card('t-class','screen','Taqdimot',"mode='class';step='choose';home()")}${card('t-quiz','bolt','Test',"mode='quiz';step='choose';home()")}</div><div class="row foot"><button class="s" onclick="mode=null;step='pin';home()">PIN-kod bilan qo‘shilish</button></div>`;
  else if(step=='choose')b=`<h2>${T}</h2><div class="tiles">${card(mode=='quiz'?'t-quiz':'t-class','plus','Xona ochish',"step='host';tsec=30;qtext='';clsSlides=[];clsImgs=null;home()")}${card('t-join','enter','Qo‘shilish',"step='pin';home()")}</div>${back('land')}`;
  else if(step=='host'&&mode=='class')b=`<div class="card"><h2>Taqdimot yuklash</h2>${dropHtml('dz2','cf','dropC(event)')}<input id="cf" type="file" multiple hidden onchange="readC(this.files)">
 <p id="pg" class="note" aria-live="polite"></p><button class="lnkb" onclick="togglePaste('sl')">Matnni qo‘lda yozish</button>
@@ -529,20 +750,20 @@ function home(){
 <button class="go" id="go" onclick="startQuiz()">Boshlash: QR va PIN-kod</button></div>`+back('host');
  else if(step=='set')b=setHtml()+back('land');
  else if(step=='hist')b=histHtml();
- else if(step=='pin')b=`<div class="card"><h2>PIN-kodni kiriting</h2><input id="cd" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" maxlength="6" placeholder="A7K9PX" value="${h}" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button onclick="checkPin()">Davom etish</button></div>${back(mode?'choose':'land')}`;
+ else if(step=='pin')b=`<div class="card"><h2>PIN-kodni kiriting</h2><input id="cd" inputmode="numeric" maxlength="6" placeholder="123456" value="${h}"><button onclick="checkPin()">Davom etish</button></div>${back(mode?'choose':'land')}`;
  else b=`<div class="card"><h2>${pinType=='quiz'?' Test':' Taqdimot'} xonasiga kirdingiz </h2><input id="nm" maxlength="20" placeholder="Ismingiz"><div class="row" id="av">${PAL.map((c,i)=>`<button class="swt" style="background:${c}" onclick="pickAv(${i})"></button>`).join('')}</div><button onclick="joinS()">Qo‘shilish</button></div>${back('pin')}`;
- app.innerHTML=`<h1> EDU SMART</h1><div class="gap"></div><p id="msg" class="mu"></p>`+b;
+ app.innerHTML=`${H1}<div class="gap"></div><p id="msg" class="mu"></p>`+b;
  if(step=='host'&&mode=='quiz'&&qtext)cntQ();
 }
 async function checkPin(){
- const c=$('#cd').value.trim().toUpperCase();if(!db){$('#msg').textContent='Ulanish yo‘q. Internetni tekshiring.';return}
- if(!/^[A-Z0-9]{6}$/.test(c)){$('#msg').textContent='Xona kodi 6 ta harf yoki raqamdan iborat bo‘lishi kerak.';return}
+ const c=$('#cd').value.trim();if(!db){$('#msg').textContent='Ulanish yo‘q. Internetni tekshiring.';return}
+ if(c.length<6){$('#msg').textContent='PIN 6 xonali bo‘lishi kerak.';return}
  let s;try{s=await db.doc('sessions/'+c).get()}catch(e){$('#msg').textContent='Ulanishda xatolik, qayta urinib ko‘ring.';return}
  if(!s.exists||s.data().ended){$('#msg').textContent='Bunday faol xona topilmadi.';return}
  if(mode&&s.data().type!=mode){$('#msg').textContent='Bu PIN boshqa turdagi xonaga tegishli.';return}
  pinOk=c;pinType=s.data().type;step='name';home();
 }
-const gen=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const gen=()=>String(Math.floor(100000+Math.random()*900000));
 function parseSlides(t){return t.split(/\n\s*---\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const l=b.split('\n');return{t:l[0],b:l.slice(1).join('\n')}})}
 function parseQ(t){
  t=String(t).replace(/\r/g,'');const out=[];
@@ -588,14 +809,14 @@ async function create(data){
  if(!(await ensureTeacher()))return;
  try{const r=JSON.parse(localStorage.getItem('es')||'null');if(r&&r.role=='host'&&r.code)await db.doc('sessions/'+r.code).update({ended:true})}catch(e){}
  code=gen();role='host';
- try{for(let i=0;i<8;i++){const exists=await db.doc('sessions/'+code).get();if(!exists.exists)break;code=gen()}await db.doc('sessions/'+code).set(Object.assign({ownerUid:me.id,created:Date.now(),lastActiveAt:Date.now(),ended:false},data));}catch(e){$('#msg').textContent='Xatolik: '+(e.message||e.code);return}
+ try{await db.doc('sessions/'+code).set(Object.assign({ownerUid:me.id,created:Date.now(),ended:false},data));}catch(e){$('#msg').textContent='Xatolik: '+(e.message||e.code);return}
  saveSess();sub();top_();
 }
 async function pdfPages(f){
  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
  const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];
- for(let i=1;i<=Math.min(d.numPages,40);i++){const p=await d.getPage(i),w=p.getViewport({scale:1}),v=p.getViewport({scale:800/w.width});
-  const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(c.toDataURL('image/jpeg',.6));$('#pg').textContent='Tayyorlanmoqda '+i+'/'+d.numPages}
+ for(let i=1;i<=Math.min(d.numPages,40);i++){const p=await d.getPage(i),w=p.getViewport({scale:1}),v=p.getViewport({scale:1000/w.width});
+  const c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(c.toDataURL('image/jpeg',.68));$('#pg').textContent='Tayyorlanmoqda '+i+'/'+d.numPages}
  return out}
 const unx=t=>t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").trim();
 async function pptxSlides(f){const z=await JSZip.loadAsync(await f.arrayBuffer());
@@ -654,123 +875,131 @@ async function joinS(){
  try{const ps=(await db.collection(`sessions/${c}/players`).get()).docs.map(d=>d.data());for(let k=2;k<60&&ps.some(p=>p.id!=me.id&&(p.name||'').toLowerCase()==nv.toLowerCase());k++)nv=n+' '+k}catch(e){}
  me.name=nv;saveSess();const av=avI>=0?avI:Math.floor(Math.random()*PAL.length);
  try{await db.doc(`sessions/${c}/players/${me.id}`).set({id:me.id,name:nv,av})}catch(e){$('#msg').textContent='Qo‘shilib bo‘lmadi. Internetni tekshiring.';return}sub();
- if(pinType==='class')mountStudentRoom();else{document.body.classList.remove('classroom-active','teacher-presentation','student-presentation');app.innerHTML='<h1>EDU SMART</h1><div id="view"></div><div id="qa"></div>'}
+ app.innerHTML=`${H1}<div id="view"></div><div id="qa"></div>`;
 }
 function sub(){
  unsubs.forEach(f=>f());unsubs=[];
- S=null;players=[];answers=[];asks=[];votes=[];pvotes=[];pages=[];pending={};seenQ=-1;revealed=-1;adv=-1;loc=null;freeBrowse=false;lastK='';detail=false;inkRedo={};roomIdleAt=Date.now();roomLastWrite=0;idleWarned=false;
- unsubs.push(db.doc('sessions/'+code).onSnapshot(s=>{S=s.data();if(!S){goHome();alertMsg('Xona topilmadi yoki yopilgan.');return}if(role=='stu'&&(S.kicked||[]).includes(me.id)){goHome();alertMsg('Ustoz sizni xonadan chiqardi.');return}if(S.ended){draw();return}if(role==='host'&&S.lastActiveAt&&!roomLastWrite)roomIdleAt=Math.max(roomIdleAt,S.lastActiveAt);draw();drawQA()}));
+ S=null;players=[];answers=[];asks=[];votes=[];pvotes=[];pages=[];pending={};seenQ=-1;revealed=-1;adv=-1;loc=null;lastK='';detail=false;lastShown=-1;lastPct=0;chipSeen=new Set();reactsReady=false;rSeen={};reactsData=[];lastPollId='';closeSheet();trayOpen=false;qaSeenN=0;lastTickN=-1;qrCache=null;
+ unsubs.push(db.doc('sessions/'+code).onSnapshot(s=>{S=s.data();if(role=='stu'&&S&&(S.kicked||[]).includes(me.id)){try{db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){}goHome();alertMsg('Ustoz sizni xonadan chiqardi.');return}if(role==='stu'&&S&&!S.free)loc=null;draw();drawQA()}));
  unsubs.push(db.collection(`sessions/${code}/players`).onSnapshot(s=>{players=s.docs.map(d=>d.data());const e=$('#pc');if(e)e.textContent=players.length;draw()}));
  unsubs.push(db.collection(`sessions/${code}/answers`).onSnapshot(s=>{answers=[];s.docs.forEach(d=>{const x=d.data();Object.keys(x).forEach(k=>{const m=/^q(\d+)$/.test(k)&&x[k];if(m)answers.push({p:d.id,q:+k.slice(1),c:m.c,ms:Math.max(0,+m.ms||0)})})});draw()}));
  unsubs.push(db.collection(`sessions/${code}/asks`).onSnapshot(s=>{asks=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));drawQA()}));
  unsubs.push(db.collection(`sessions/${code}/votes`).onSnapshot(s=>{votes=s.docs.map(d=>d.data());drawQA()}));
  unsubs.push(db.collection(`sessions/${code}/polls`).onSnapshot(s=>{pvotes=s.docs.map(d=>d.data());drawQA()}));
  unsubs.push(db.collection(`sessions/${code}/pages`).onSnapshot(s=>{s.docs.forEach(d=>pages[+d.id]=d.data().img);draw()}));
- clearInterval(tick);clearInterval(idleTick);tick=setInterval(clock,300);idleTick=setInterval(roomIdleCheck,1000);
+ unsubs.push(db.collection(`sessions/${code}/reacts`).onSnapshot(s=>onReacts(s.docs.map(d=>Object.assign({id:d.id},d.data())))));
+ clearInterval(tick);tick=setInterval(clock,300);if(idleTimer)clearInterval(idleTimer);idleSince=Date.now();if(role==='host'){if(!window._idleB){window._idleB=1;const mark=()=>{idleSince=Date.now();idleWarned=false};['pointerdown','keydown','touchstart','mousemove'].forEach(ev=>document.addEventListener(ev,mark,{passive:true}))}idleTimer=setInterval(async()=>{if(!S||S.ended||role!=='host')return;const mins=(Date.now()-idleSince)/60000;if(mins>=25&&!idleWarned){idleWarned=true;alertMsg('Xonada 5 daqiqa faollik bo‘lmasa, xona avtomatik yopiladi. Davom ettirish uchun ekranga teging.')}if(mins>=30){if(await endS()){alertMsg('30 daqiqa faollik bo‘lmagani uchun xona avtomatik yopildi.');goHome()}}},15000)}
 }
-const ROOM_IDLE_LIMIT=30*60*1000;
-function touchRoom(){if(role!=='host'||!S||S.type!=='class')return;roomIdleAt=Date.now();idleWarned=false;const n=Date.now();if(n-roomLastWrite>60000){roomLastWrite=n;upd({lastActiveAt:n}).catch(()=>{})}}
-function roomIdleCheck(){if(role!=='host'||!S||S.type!=='class'||S.ended)return;const left=ROOM_IDLE_LIMIT-(Date.now()-roomIdleAt);if(left<=60000&&left>0&&!idleWarned){idleWarned=true;alertMsg('Faolsizlik sabab xona 1 daqiqadan keyin yopiladi. Davom etish uchun ekranga teging.')};if(left<=0){alertMsg('30 daqiqa faolsizlik: xona avtomatik yakunlandi.');endS().then(ok=>{if(ok)goHome()})}}
-['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,touchRoom,{passive:true}));
-const roster=()=>players.length?'<div class="roster">'+players.map(p=>{const id=String(p.id).replace(/[^\w-]/g,'');return`<span class="chip">${avB(p.av,p.name)}<span class="cn">${esc(p.name)}</span><button class="x${kickArm==id?' arm':''}" aria-label="Xonadan chiqarish" onclick="kick('${id}')">${kickArm==id?'Chiqarilsin?':'✕'}</button></span>`}).join('')+'</div>':'<p class="mu">Hali hech kim qo‘shilmadi.</p>';
+const roster=()=>players.length?'<div class="roster">'+players.map(p=>{const id=String(p.id).replace(/[^\w-]/g,'');return`<span class="chip${chipFresh(id)}">${avB(p.av,p.name)}<span class="cn">${esc(p.name)}</span><button class="x${kickArm==id?' arm':''}" aria-label="Xonadan chiqarish" onclick="kick('${id}')">${kickArm==id?'Chiqarilsin?':'✕'}</button></span>`}).join('')+'</div>':'<p class="mu">Hali hech kim qo‘shilmadi.</p>';
 async function kick(id){if(kickArm!=id){kickArm=id;draw();setTimeout(()=>{if(kickArm==id){kickArm='';draw()}},3000);return}
- kickArm='';try{await upd({kicked:[...(S.kicked||[]),id]});await db.doc(`sessions/${code}/players/${id}`).delete()}catch(e){alertMsg('Chiqarib bo‘lmadi.')}}
-function roomBarHtml(){return `<div class="room-bar"><button class="room-code" onclick="openRoomQR()"><span>▦</span><span><small>XONA KODI</small><br>${esc(code)}</span></button><button class="room-menu-trigger" aria-label="Boshqaruv menyusi" onclick="togglePresenterMenu()">☰</button></div><div id="roomQrModal" class="room-qr-modal" hidden onclick="if(event.target===this)closeRoomQR()"><div class="qr-card"><h2>EDU SMART</h2><p>Xona kodi: <b>${esc(code)}</b></p><div id="roomQr"></div><p class="mu">Kodni kiriting yoki QR-kodni skanerlang.</p><button class="s" onclick="closeRoomQR()">Yopish</button></div></div>`}
-function mountStudentRoom(){document.body.classList.add('classroom-active','student-presentation');app.innerHTML=`<h1>EDU SMART</h1>${roomBarHtml()}<div id="view"></div><div id="qa"></div>`}
-function top_(){if(mode==='class'||(S&&S.type==='class')){document.body.classList.add('classroom-active','teacher-presentation');app.innerHTML=`<h1>EDU SMART</h1>${roomBarHtml()}<div id="view"></div><div id="qa"></div>`;return}document.body.classList.remove('classroom-active','teacher-presentation','student-presentation');
- const url=BASE+'#'+code;app.innerHTML=`<h1> EDU SMART</h1><div class="card join" id="join"><div><div class="big">${code}</div><div class="mu">Qatnashchilar: <b id="pc">0</b></div></div><div style="text-align:center"><div id="qr"></div></div><div class="lnk" style="flex-basis:100%">${url}</div></div><div id="view"></div><div id="qa"></div>`;try{new QRCode($('#qr'),{text:url,width:150,height:150})}catch(e){$('#qr').remove()}}
-function openRoomQR(){const m=$('#roomQrModal');if(!m)return;m.hidden=false;const q=$('#roomQr');if(q){q.innerHTML='';try{new QRCode(q,{text:BASE+'#'+code,width:190,height:190})}catch(e){q.textContent=BASE+'#'+code}}}
-function closeRoomQR(){const m=$('#roomQrModal');if(m)m.hidden=true}
+ kickArm='';try{await upd({kicked:[...(S.kicked||[]),id]});await db.doc(`sessions/${code}/players/${id}`).delete();alertMsg('Ishtirokchi xonadan chiqarildi.',1)}catch(e){alertMsg('Chiqarib bo‘lmadi: '+(e.message||'ruxsatni tekshiring'))}}
+function top_(){
+ app.innerHTML=`${H1}<div id="view"></div><div id="qa"></div>`;
+ const badge=document.createElement('div');badge.className='es-room-code';badge.innerHTML=`<span>XONA</span><b>${esc(code)}</b><button onclick="showRoomCode()">QR / Kod</button>`;document.body.appendChild(badge);
+ const trigger=document.createElement('button');trigger.className='es-menu-trigger';trigger.id='esMenuTrigger';trigger.setAttribute('aria-label','Taqdimot menyusi');trigger.textContent='☰';trigger.onclick=togglePresenterMenu;document.body.appendChild(trigger);
+}
 const upd=o=>db.doc('sessions/'+code).update(o);
 document.addEventListener('keydown',e=>{
  if(!S||S.ended||S.type!='class'||/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;
  const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(!d)return;e.preventDefault();
- if(role=='host')go(d);else if(freeBrowse)sw((loc!=null?loc:S.slide)+d);
+ if(role=='host')go(d);else if(S.free)sw((loc!=null?loc:S.slide)+d);
 });
 const avB=(a,n)=>'<span class="ab" style="background:'+PAL[(+a)||0]+'">'+esc((n||'?').trim().charAt(0).toUpperCase())+'</span>';
-function lbData(){
+function lbData(upto){
  const sc={};players.forEach(p=>sc[p.id]={n:p.name,a:p.av,s:0,st:0,g:0});
  if(S.qs){const by={};answers.forEach(a=>{(by[a.p]=by[a.p]||{})[a.q]=a});
-  const L=S.phase=='lobby'?0:S.phase=='q'?S.q:S.q+1;
+  const L=upto!=null?upto:(S.phase=='lobby'?0:S.phase=='q'?S.q:S.q+1);
   for(let q=0;q<L;q++){const last=q==L-1,c=S.qs[q].c,gain={};let prev=1100;
    answers.filter(a=>a.q==q&&a.c===c&&sc[a.p]).sort((a,b)=>a.ms-b.ms).forEach((a,i)=>{const byTime=Math.round(990-440*Math.min(1,a.ms/(S.t*1000)));prev=gain[a.p]=Math.max(550,Math.min(byTime,[990,940,900][i]||870,prev-(i<3?30:5)))});
    Object.keys(sc).forEach(id=>{const o=sc[id],a=(by[id]||{})[q];if(gain[id]){o.s+=gain[id];o.st++;if(last)o.g=gain[id]}else{o.st=0;if(a){o.s=Math.max(0,o.s-250);if(last)o.g=-250}}})}}
  return Object.entries(sc).map(([id,v])=>({id,n:v.n,a:v.a,s:Math.max(0,v.s),st:v.st,g:v.g})).sort((a,b)=>b.s-a.s)}
 const detailHtml=q=>'<div class="lb">'+lbData().map(p=>{const a=answers.find(x=>x.q==S.q&&x.p==p.id),ok=a&&a.c===q.c;return `<div><span>${avB(p.a,p.n)}${esc(p.n)}</span><span>${a?'ABCD'[a.c]+' · '+(a.ms/1000).toFixed(1)+' s · ':'javob yo‘q · '}<b class="${ok?'okc':'noc'}">${p.g>0?'+':''}${p.g}</b></span></div>`}).join('')+'</div>';
-const lbHtml=(n)=>'<div class="lb">'+lbData().slice(0,n).map((p,i)=>`<div class="r${i}"><span><i class="rk">${i+1}</i>${avB(p.a,p.n)}${esc(p.n)}</span><b>${p.s}</b></div>`).join('')+'</div>';
+const lbHtml=(n)=>{const L=lbData(),mx=Math.max(1,...L.map(p=>p.s));return '<div class="lb">'+L.slice(0,n).map((p,i)=>`<div class="r${i}" style="--i:${i};--w:${Math.round(100*p.s/mx)}%"><span><i class="rk">${i+1}</i>${avB(p.a,p.n)}${esc(p.n)}</span><b>${p.s}</b></div>`).join('')+'</div>'};
 function remaining(){if(!S||S.phase!='q')return 0;const st=role=='host'?S.start:seenAt;return Math.max(0,S.t-(Date.now()-st)/1000)}
 function clock(){
- if(!S)return;
+ if(!S)return;confTick();
  if(role=='host'&&S.type=='quiz'&&S.phase=='r'&&S.auto&&!detail){const left=8-(Date.now()-(S.rAt||0))/1000,e=$('#ad');if(e)e.textContent=Math.max(0,Math.ceil(left));if(left<=0&&adv!=S.q){adv=S.q;nextQ();return}}
  if(S.phase!='q')return;
- const r=remaining(),e=$('#tm2');if(e){const n=Math.ceil(r);e.textContent=n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):n;e.parentElement.classList.toggle('low',n<=5);$('#bar').style.width=(100*r/S.t)+'%'}
+ const r=remaining(),e=$('#tm2');if(e){const n=Math.ceil(r);e.textContent=n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):n;e.parentElement.classList.toggle('low',n<=5);$('#bar').style.width=(100*r/S.t)+'%';$('#bar').style.background=r/S.t>.5?'#22c55e':r/S.t>.2?'#f59e0b':'#ef4444';if(n!==lastTickN){lastTickN=n;if(n<=5&&n>0)beep(880,.05,'triangle')}}
  if(role=='host'&&revealed!=S.q&&(r<=0||(players.length&&players.every(p=>answers.some(a=>a.q==S.q&&a.p==p.id)))))reveal();
 }
 function draw(){
  const el=$('#view');if(!el||!S)return;
  const jn=$('#join');if(jn)jn.hidden=S.ended||(S.type=='quiz'&&S.phase!='lobby');
- const v={h:null};render(v);if(v.h!=null&&el._h!==v.h){el._h=v.h;el.innerHTML=v.h;trTree(el)}toolbar();clock();if(S.type==='class'){if(role==='host')setupInkCanvas();drawInkCanvas();setupSlideSwipe()}}
+ if(S.type==='class'){
+  const i=(role==='stu'&&S.free&&loc!=null)?loc:S.slide;
+  const key=JSON.stringify([role,S.ended,S.slide,S.free,loc,S.slides&&S.slides.length,S.slides&&S.slides[i],S.pdf,pages[i]||'',presenterMenuOpen,inkTool,participantsOpen,players,lang,trayOpen,asks.length]);
+  if(el._classKey!==key){const v={h:null};render(v);if(v.h!=null){el.innerHTML=v.h;el._classKey=key;slideFx(el,i)}classDomKey=key}
+  toolbar();setupInkCanvas();drawInkCanvas();setupSlideSwipe();clock();updateBadges();return;
+ }
+ const vk=S.type+'|'+S.phase+'|'+S.q+'|'+!!S.ended;if(el._vk!==vk){el._vk=vk;el.classList.add('anim');clearTimeout(el._at);el._at=setTimeout(()=>el.classList.remove('anim'),1300)}
+ const v={h:null};render(v);if(v.h!=null&&el._h!==v.h){el._h=v.h;el.innerHTML=v.h;lobbyFx();fx(el)}toolbar();clock();
+}
 function render(v){
  if(S.ended){clearSess();v.h='<div class="card"><h2>Dars yakunlandi </h2>'+(S.qs?lbHtml(10)+(role=='host'?'<button onclick="csvExport()">⬇ Natijalar (CSV)</button>':badgeHtml(me.id)):'')+'<button class="s" onclick="goHome()">Bosh sahifa</button></div>';return}
  if(S.type=='class')return role=='host'?drawClassHost(v):drawClassStu(v);
  if(S.phase=='q'&&role=='stu'&&seenQ!=S.q){seenQ=S.q;seenAt=seenTime(S.q,S.start)}
  if(S.qs){const k=S.phase+S.q;if(k!=lastK){lastK=k;
-  if(S.phase=='q')beep(660,.15);
-  else if(S.phase=='r'){if(role=='stu'){const a=answers.find(x=>x.q==S.q&&x.p==me.id);if(a&&a.c===S.qs[S.q].c){beep(660,.12);setTimeout(()=>beep(880,.2),130)}else beep(180,.3,'square')}else beep(520,.2)}
-  else if(S.phase=='end'){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*170));
+  if(S.phase=='q'){beep(660,.15);lastTickN=-1;vib(20)}
+  else if(S.phase=='r'){if(role=='stu'){const a=answers.find(x=>x.q==S.q&&x.p==me.id);if(a&&a.c===S.qs[S.q].c){beep(660,.12);setTimeout(()=>beep(880,.2),130);setTimeout(()=>confetti(70,{y:.3,spread:2.6,power:10}),150);vib([30,50,30])}else{beep(180,.3,'square');vib(220)}}else beep(520,.2)}
+  else if(S.phase=='end'){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.28),i*170));setTimeout(confettiBig,200);
    if(role=='host'&&histDone!=code){histDone=code;lset('hist',[{d:Date.now(),n:players.length,q:S.qs.length,top:lbData().slice(0,3).map(p=>p.n+' '+p.s),att:players.map(p=>p.name)}].concat(lget('hist')).slice(0,30))}}}}
  role=='host'?drawQuizHost(v):drawQuizStu(v);
 }
-const slideHtml=i=>{const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||'');let body='';if(S.pdf){body=`<img alt="Slayd ${i+1}" src="${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?u:''}">`}else{body=`<div class="card slide"><h2>${esc(s.t)}</h2><div>${esc(s.b)}</div>${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img alt="" src="${u}">`:''}<p class="mu">${i+1} / ${S.slides.length}</p></div>`}return `<div class="presentation-stage" id="presentationStage" data-slide="${i}" onclick="stageTap(event)"><div class="slide-content">${body}</div><canvas class="ink-layer" id="inkCanvas" aria-label="Slayd belgilari"></canvas><div id="laserDot" class="laser-dot" hidden></div></div>`};
-function thumbHtml(i){const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||'');return `<button class="slide-thumb ${i===S.slide?'active':''}" onclick="setSlide(${i})"><span class="thumb-no"><b>${i+1}-slayd</b><span>${i===S.slide?'● UZATILMOQDA':''}</span></span><div class="thumb-preview">${S.pdf&&/^data:image\/jpeg;base64,/.test(u)?`<img src="${u}">`:`<b>${esc(s.t||'Slayd')}</b><br>${esc((s.b||'').slice(0,180))}`}</div></button>`}
-function nextPreview(){const i=Math.min(S.slides.length-1,S.slide+1),s=S.slides[i]||{t:'',b:''},u=String(pages[i]||'');return `<div class="next-preview"><div class="thumb-preview">${S.pdf&&/^data:image\/jpeg;base64,/.test(u)?`<img src="${u}">`:`<b>${esc(s.t||'Slayd')}</b><br>${esc((s.b||'').slice(0,70))}`}</div><div><small>${S.slide===S.slides.length-1?'OXIRGI SLAYD':'KEYINGI SLAYD'}</small><b>${i+1} / ${S.slides.length}</b><div class="mu">Oldindan ko‘rish</div></div></div>`}
-function setSlide(i){if(role!=='host')return;const n=Math.max(0,Math.min(S.slides.length-1,+i||0));touchRoom();upd({slide:n,laser:null,liveInk:null})}
+const slideHtml=i=>{const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||'');let body='';if(S.pdf){body=`<img alt="Slayd ${i+1}" src="${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?u:''}">`}else{body=`<div class="card slide"><h2>${esc(s.t)}</h2><div>${esc(s.b)}</div>${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)?`<img alt="" src="${u}">`:''}<p class="mu">${i+1} / ${S.slides.length}</p></div>`}const pct=(i+1)/S.slides.length*100,from=lastPct;lastPct=pct;return `<div class="presentation-stage" id="presentationStage" onclick="stageTap(event)"><div class="sprog"><i style="width:${pct}%;--from:${from}%"></i></div><div class="slide-content">${body}</div><canvas class="ink-layer" id="inkCanvas" aria-label="Slayd belgilari"></canvas><div id="laserDot" class="laser-dot" hidden></div><button class="es-fullscreen-exit" onclick="event.stopPropagation();exitPresentationFullscreen()">To‘liq ekrandan chiqish</button></div>`};
+function thumbHtml(i){const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||'');return `<button class="slide-thumb ${i===S.slide?'active':''}" onclick="setSlide(${i})"><span class="thumb-no"><b>${i+1}-slayd</b><span>${i===S.slide?'● Jonli':''}</span></span><div class="thumb-preview">${S.pdf&&/^data:image\/jpeg;base64,/.test(u)?`<img src="${u}">`:`<b>${esc(s.t||'Slayd')}</b><br>${esc((s.b||'').slice(0,180))}`}</div></button>`}
+function setSlide(i){if(role!=='host')return;const n=Math.max(0,Math.min(S.slides.length-1,+i||0));upd({slide:n,laser:null,liveInk:null})}
 function go(d){setSlide(S.slide+d)}
-function teacherMenuHtml(){return `<div id="presenterMenu" class="presenter-menu ${presenterMenuOpen?'open':''}" onclick="event.stopPropagation()"><p class="menu-title">Taqdimot boshqaruvi</p>
- <div class="menu-section"><h3>Til / Language</h3><div class="lang-row"><button class="${lang==='uz'?'on':''}" onclick="setLang('uz')">O‘zbekcha</button><button class="${lang==='ru'?'on':''}" onclick="setLang('ru')">Русский</button><button class="${lang==='en'?'on':''}" onclick="setLang('en')">English</button></div></div>
- <div class="menu-section"><h3>Erkin chizish</h3><div class="tool-row"><button class="${inkTool==='pen'?'tool-active':''}" onclick="setInkTool('pen')">✏️ Qalam</button><button class="${inkTool==='laser'?'tool-active':''}" onclick="setInkTool('laser')">🔴 Laser</button><button class="${inkTool==='eraser'?'tool-active':''}" onclick="setInkTool('eraser')">⌫ O‘chirgich</button></div><div class="tool-settings"><label>Rang<input id="inkColor" type="color" value="${inkColor}" oninput="inkColor=this.value"></label><label>Qalinlik<input id="inkWidth" type="range" min="2" max="18" value="${Math.round(inkWidth*1000)}" oninput="inkWidth=this.value/1000;$('#inkWidthLabel').textContent=this.value+' px'"><span id="inkWidthLabel">${Math.round(inkWidth*1000)} px</span></label></div><div class="tool-row" style="margin-top:9px"><button class="s" onclick="undoInk()">↶ Ortga</button><button class="s" onclick="redoInk()">↷ Qaytarish</button><button class="s" onclick="clearInk()">Tozalash</button></div><button class="s" style="width:100%;margin-top:8px" onclick="setInkTool('none')">✓ Chizishni yopish</button></div>
- <div class="menu-section"><h3>To‘liq ekran</h3><button class="s" style="width:100%" onclick="togglePresentationFullscreen()">⛶ <span id="fsLabel">To‘liq ekranga o‘tish</span></button></div>
- <div class="menu-section"><h3>Kuzatuvchilar · ${players.length}</h3>${roster()}</div>
- <div class="menu-foot"><button class="s" onclick="openRoomQR()">▦ QR-kod</button><button class="d" onclick="askEnd()">Darsni tugatish</button></div></div>`}
-function drawClassHost(v){document.body.classList.add('classroom-active','teacher-presentation');document.body.classList.remove('student-presentation');const thumbs=S.slides.map((_,i)=>thumbHtml(i)).join('');v.h=`<div class="presenter-layout"><aside class="slide-navigator" aria-label="Slaydlar">${thumbs}</aside><section class="presenter-main">${slideHtml(S.slide)}${nextPreview()}<div class="presenter-controls"><button class="s" onclick="go(-1)" ${S.slide===0?'disabled':''}>← Orqaga</button><button onclick="go(1)" ${S.slide===S.slides.length-1?'disabled':''}>Keyingi →</button><button class="s" onclick="togglePresentationFullscreen()">⛶ To‘liq ekran</button></div><p class="mu">${S.slide+1} / ${S.slides.length} · Talabalarga ayni vaqtda uzatilmoqda</p></section></div>${teacherMenuHtml()}`}
-function drawClassStu(v){document.body.classList.add('classroom-active','student-presentation');document.body.classList.remove('teacher-presentation');const cur=freeBrowse&&loc!=null?loc:S.slide;v.h=`${slideHtml(cur)}<div class="student-room-menu ${presenterMenuOpen?'open':''}" id="studentRoomMenu"><b>EDU SMART · ${esc(code)}</b><p class="mu">${freeBrowse?'Mustaqil varaqlash yoqilgan':'O‘qituvchi uzatayotgan slayd'}</p><button class="${freeBrowse?'':'s'}" onclick="toggleFreeBrowse()">${freeBrowse?'✓ Mustaqil varaqlash yoqilgan':'Mustaqil varaqlash'}</button>${freeBrowse?`<div class="row"><button class="s" onclick="sw((loc??S.slide)-1)">← Oldingi</button><button class="s" onclick="sw((loc??S.slide)+1)">Keyingi →</button></div><button onclick="returnToTeacher()">O‘qituvchi ekraniga qaytish</button>`:''}<button class="s" onclick="togglePresentationFullscreen()">⛶ To‘liq ekran</button><button class="d" onclick="askLeave()">Xonadan chiqish</button></div>`;setupSlideSwipe()}
-function setupSlideSwipe(){const st=$('#presentationStage');if(!st||st.dataset.swipe)return;st.dataset.swipe='1';st.addEventListener('touchstart',e=>{if(e.touches.length===1)swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});st.addEventListener('touchend',e=>{if(!swipeStart||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){if(role==='host'&&inkTool==='none')go(dx<0?1:-1);else if(role==='stu'&&freeBrowse)sw((loc??S.slide)+(dx<0?1:-1))}swipeStart=null},{passive:true})}
-function stageTap(){if(role==='host'&&inkTool==='none')togglePresenterMenu()}
-function togglePresenterMenu(){presenterMenuOpen=!presenterMenuOpen;const m=$('#presenterMenu')||$('#studentRoomMenu');if(m)m.classList.toggle('open',presenterMenuOpen)}
-function setInkTool(t){inkTool=t;touchRoom();presenterMenuOpen=true;draw();setupInkCanvas();const c=$('#inkCanvas');if(c)c.classList.toggle('active',t!=='none')}
-async function togglePresentationFullscreen(){try{if(document.fullscreenElement){await document.exitFullscreen();return}const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();else alertMsg('Bu brauzer to‘liq ekran rejimini qo‘llab-quvvatlamaydi. Brauzer menyusidan “To‘liq ekran”ni tanlang.')}catch(e){alertMsg('To‘liq ekran ochilmadi. Brauzer ruxsatini tekshiring.')}}
-document.addEventListener('fullscreenchange',()=>{const l=$('#fsLabel');if(l)l.textContent=document.fullscreenElement?'To‘liq ekrandan chiqish':'To‘liq ekranga o‘tish';setTimeout(drawInkCanvas,80)});window.addEventListener('resize',()=>setTimeout(drawInkCanvas,100));window.addEventListener('orientationchange',()=>setTimeout(drawInkCanvas,180));
-function toggleFreeBrowse(){freeBrowse=!freeBrowse;loc=freeBrowse?S.slide:null;presenterMenuOpen=true;draw()}
-function returnToTeacher(){freeBrowse=false;loc=null;presenterMenuOpen=false;draw()}
+function drawClassHost(v){document.body.classList.remove('student-presentation');document.body.classList.add('teacher-presentation');document.body.classList.add('presenter-mode');const thumbs=S.slides.map((_,i)=>thumbHtml(i)).join('');v.h=`<div class="presenter-layout"><aside class="slide-navigator" aria-label="Slaydlar">${thumbs}</aside><section class="presenter-main">${slideHtml(S.slide)}<p class="mu">${S.slide+1} / ${S.slides.length} · Talabalarga uzatilmoqda</p></section></div><div id="presenterMenu" class="presenter-menu ${presenterMenuOpen?'open':''}" onclick="event.stopPropagation()"><p class="menu-title">${pt('menu')} <button class="s" onclick="togglePresenterMenu()">✕</button></p><div class="es-menu-section"><h3>${pt('main')}</h3><div class="es-menu-grid"><button class="s" onclick="go(-1)">← ${pt('prev')}</button><button onclick="go(1)">${pt('next')} →</button><button class="s" onclick="toggleFreeBrowse()">${S.free?pt('freeOn'):pt('freeOff')}</button><button class="s" onclick="toggleFullscreen()">⛶ ${document.fullscreenElement?pt('exitFull'):pt('full')}</button></div></div><div class="es-menu-section"><h3>${pt('draw')}</h3><div class="es-menu-grid"><button class="${inkTool==='pen'?'tool-active':''}" onclick="setInkTool('pen')">✏️ ${pt('pen')}</button><button class="${inkTool==='highlighter'?'tool-active':''}" onclick="setInkTool('highlighter')">🖍 ${pt('marker')}</button><button class="${inkTool==='laser'?'tool-active':''}" onclick="setInkTool('laser')">🔴 ${pt('laser')}</button><button class="${inkTool==='eraser'?'tool-active':''}" onclick="setInkTool('eraser')">⌫ ${pt('eraser')}</button><button class="s" onclick="undoInk()">↶ ${pt('undo')}</button><button class="s" onclick="redoInk()">↪ ${pt('redo')}</button><button class="s" onclick="clearInk()">${pt('clear')}</button><button class="s" onclick="setInkTool('none')">${pt('closeDraw')}</button></div><div class="es-tool-row"><label>Rang</label><input type="color" value="${inkColor}" onchange="setInkColor(this.value)"><label>Qalinlik</label><input type="range" min="2" max="18" value="${Math.round(inkWidth*1000)}" oninput="setInkWidth(this.value)"><span id="inkWidthLabel">${Math.round(inkWidth*1000)}</span></div></div><div class="es-menu-section"><h3>${pt('interact')}</h3><div class="es-menu-grid"><button class="s" onclick="openSheet('poll')"><span aria-hidden="true">📊</span> ${pt('poll')}</button><button class="s" onclick="openSheet('qa')"><span aria-hidden="true">💬</span> ${pt('qa')} (<span id="qaCnt">${asks.length}</span>)</button></div></div><div class="es-menu-section"><h3>${pt('room')}</h3><div class="es-menu-grid"><button class="s" onclick="showRoomCode()">▦ ${pt('qr')}</button><button class="s" onclick="toggleParticipants()">👥 ${pt('viewers')} (${players.length})</button><button class="s" onclick="setLanguageMenu()">🌐 ${pt('language')}</button><button class="s" onclick="askLeave()">${pt('leave')}</button></div><div id="esParticipants" class="es-participants" ${participantsOpen?'':'hidden'}>${roster()}</div><div id="esLanguages" class="es-lang" hidden><button class="s" onclick="setUiLanguage('uz')">O‘zbekcha</button><button class="s" onclick="setUiLanguage('ru')">Русский</button><button class="s" onclick="setUiLanguage('en')">English</button></div></div><div class="es-menu-section"><button class="danger" style="width:100%" onclick="askEnd()">■ ${pt('end')}</button></div></div>`}
+function drawClassStu(v){document.body.classList.remove('teacher-presentation');document.body.classList.add('student-presentation');document.body.classList.add('presenter-mode');const cur=(S.free&&loc!=null)?loc:S.slide;v.h=slideHtml(cur)+`<button class="es-student-exit" onclick="event.stopPropagation();askLeave()">${pt('studentExit')}</button><div class="es-dock"><button aria-label="Reaksiya" onclick="trayOpen=!trayOpen;draw()">😀</button><div class="rtray ${trayOpen?'open':''}">${REACT.map(e=>`<button onclick="sendReact('${e}')">${e}</button>`).join('')}</div><button id="dockPoll" aria-label="So‘rov" onclick="openSheet('poll')">📊</button><button id="dockQa" aria-label="Savol" onclick="openSheet('qa')">💬</button></div>`+(S.free?`<div class="es-nav-student"><button onclick="sw(${cur-1})" ${cur<=0?'disabled':''}>←</button><span class="es-follow">${cur+1} / ${S.slides.length} · Mustaqil ko‘rish</span><button onclick="sw(${cur+1})" ${cur>=S.slides.length-1?'disabled':''}>→</button><button onclick="loc=null;draw()">${pt('follow')}</button></div>`:'');}
+let participantsOpen=false,idleWarned=false;
+const ES_LANG={uz:{menu:'Taqdimot boshqaruvi',main:'ASOSIY BOSHQARUV',prev:'Oldingi slayd',next:'Keyingi slayd',freeOn:'✓ Mustaqil varaqlash: yoqilgan',freeOff:'Mustaqil varaqlash: o‘chiq',full:'To‘liq ekran',exitFull:'To‘liq ekrandan chiqish',draw:'ERKIN CHIZISH',pen:'Qalam',marker:'Marker',laser:'Laser',eraser:'O‘chirgich',undo:'Ortga qaytarish',redo:'Qayta tiklash',clear:'Hammasini tozalash',closeDraw:'Chizishni yopish',help:'Qalam yoki marker tanlang, so‘ng slayd ustida barmoq yoki sichqoncha bilan chizing. Chizmalar har bir slaydda saqlanadi.',room:'O‘QUV XONASI',qr:'Xona kodi va QR',viewers:'Kuzatuvchilar',language:'Til',interact:'INTERAKTIV',poll:'So‘rov',qa:'Savol va fikrlar',leave:'Xonadan chiqish',end:'Darsni yakunlash',studentExit:'Xonadan chiqish',follow:'Ustozga qaytish'},ru:{menu:'Управление презентацией',main:'ОСНОВНОЕ УПРАВЛЕНИЕ',prev:'Предыдущий слайд',next:'Следующий слайд',freeOn:'✓ Самостоятельный просмотр: вкл.',freeOff:'Самостоятельный просмотр: выкл.',full:'Полный экран',exitFull:'Выйти из полного экрана',draw:'РИСОВАНИЕ',pen:'Ручка',marker:'Маркер',laser:'Лазер',eraser:'Ластик',undo:'Отменить',redo:'Повторить',clear:'Очистить всё',closeDraw:'Завершить рисование',help:'Выберите инструмент и рисуйте прямо на слайде. Рисунки сохраняются отдельно для каждого слайда.',room:'АУДИТОРИЯ',qr:'Код комнаты и QR',viewers:'Участники',language:'Язык',interact:'ИНТЕРАКТИВ',poll:'Опрос',qa:'Вопросы и мнения',leave:'Выйти из комнаты',end:'Завершить занятие',studentExit:'Выйти из комнаты',follow:'Вернуться к преподавателю'},en:{menu:'Presentation controls',main:'MAIN CONTROLS',prev:'Previous slide',next:'Next slide',freeOn:'✓ Independent browsing: on',freeOff:'Independent browsing: off',full:'Fullscreen',exitFull:'Exit fullscreen',draw:'FREE DRAWING',pen:'Pen',marker:'Highlighter',laser:'Laser',eraser:'Eraser',undo:'Undo',redo:'Redo',clear:'Clear all',closeDraw:'Close drawing',help:'Choose a pen or highlighter, then draw on the slide. Drawings are saved separately for each slide.',room:'CLASSROOM',qr:'Room code & QR',viewers:'Participants',language:'Language',interact:'INTERACTIVE',poll:'Poll',qa:'Questions & comments',leave:'Leave room',end:'End class',studentExit:'Leave room',follow:'Return to teacher'}};
+function pt(k){return (ES_LANG[lang]||ES_LANG.uz)[k]||ES_LANG.uz[k]||k}
+function stageTap(e){if(e.target&&e.target.closest('button'))return;if(role==='host'&&inkTool==='none')togglePresenterMenu();else if(role==='stu'&&!document.fullscreenElement)enterPresentationFullscreen()}
+function togglePresenterMenu(){presenterMenuOpen=!presenterMenuOpen;const m=$('#presenterMenu');if(m)m.classList.toggle('open',presenterMenuOpen)}
+function toggleParticipants(){participantsOpen=!participantsOpen;const e=$('#esParticipants');if(e)e.hidden=!participantsOpen}
+function setLanguageMenu(){const e=$('#esLanguages');if(e)e.hidden=!e.hidden}
+function setUiLanguage(l){setLang(['uz','ru','en'].includes(l)?l:'uz');presenterMenuOpen=true;draw();const m=$('#presenterMenu');if(m)m.classList.add('open')}
+function setInkColor(c){inkColor=c}
+function setInkWidth(v){inkWidth=Math.max(.002,Math.min(.018,(+v||6)/1000));const e=$('#inkWidthLabel');if(e)e.textContent=v}
+function setInkTool(t){inkTool=t;document.body.classList.toggle('ink-active',t!=='none');presenterMenuOpen=true;draw();const m=$('#presenterMenu');if(m)m.classList.add('open')}
+function toggleFreeBrowse(){upd({free:!S.free,liveInk:null,laser:null});loc=null;draw()}
+async function toggleFullscreen(){if(document.fullscreenElement){await exitPresentationFullscreen();return}await enterPresentationFullscreen()}
+async function enterPresentationFullscreen(){const el=document.documentElement;try{if(!document.fullscreenElement&&el.requestFullscreen)await el.requestFullscreen()}catch(e){alertMsg('To‘liq ekran brauzer tomonidan qo‘llab-quvvatlanmadi.')} }
+async function exitPresentationFullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{const t=$('#esMenuTrigger');if(t)t.textContent=document.fullscreenElement?'×':'☰';setTimeout(drawInkCanvas,100)});
+function showRoomCode(){const url=BASE+'#'+code;let d=$('#esCodeModal');if(d)d.remove();d=document.createElement('div');d.id='esCodeModal';d.className='es-code-modal';d.innerHTML=`<div class="es-code-card"><h2>Xonaga ulanish</h2><div class="big">${esc(code)}</div><p>Talabalar ushbu kodni kiritishi yoki QR-kodni skanerlashi mumkin.</p><div id="qr"></div><button onclick="GenCopyRoom()">Havolani nusxalash</button><button class="s" onclick="$('#esCodeModal').remove()">Yopish</button></div>`;d.addEventListener('click',e=>{if(e.target===d)d.remove()});document.body.appendChild(d);try{new QRCode($('#qr'),{text:url,width:180,height:180})}catch(e){$('#qr').textContent=url}}
+function GenCopyRoom(){const t=BASE+'#'+code;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>alertMsg('Xona havolasi nusxalandi.',1)).catch(()=>alertMsg(t));else alertMsg(t)}
 function inkList(i=S.slide){return (S.drawings&&S.drawings[i])||[]}
-function drawInkCanvas(){const c=$('#inkCanvas'),stage=$('#presentationStage');if(!c||!stage)return;const r=stage.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);c.style.width=r.width+'px';c.style.height=r.height+'px'}const x=c.getContext('2d');x.setTransform(c.width,0,0,c.height,0,0);x.clearRect(0,0,1,1);const shownSlide=Number(stage.dataset.slide||S.slide),paths=inkList(shownSlide),live=S.liveInk&&S.liveInk.slide===shownSlide?S.liveInk.stroke:null,all=[...paths,...(live?[live]:[]),...(activeInk&&activeInk.slide===shownSlide?[activeInk]:[])];for(const p of all){if(!p.points||!p.points.length)continue;x.beginPath();x.lineCap='round';x.lineJoin='round';x.strokeStyle=p.color||'#e53935';x.lineWidth=p.width||.006;x.moveTo(p.points[0].x,p.points[0].y);for(let j=1;j<p.points.length;j++)x.lineTo(p.points[j].x,p.points[j].y);if(p.points.length===1){x.lineTo(p.points[0].x+.001,p.points[0].y+.001)}x.stroke()}const laser=$('#laserDot');if(laser){const l=S.laser;if(l&&l.slide===shownSlide){laser.hidden=false;laser.style.left=(l.x*100)+'%';laser.style.top=(l.y*100)+'%'}else laser.hidden=true}}
-function distanceToStroke(p,x,y){let best=Infinity;for(let i=0;i<p.points.length;i++){const q=p.points[i],d=Math.hypot(q.x-x,q.y-y);if(d<best)best=d}return best}
-function setupInkCanvas(){const c=$('#inkCanvas');if(!c)return;c.classList.toggle('active',role==='host'&&inkTool!=='none');if(c.dataset.ready)return;c.dataset.ready='1';const point=e=>{const r=c.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}};c.addEventListener('pointerdown',e=>{if(role!=='host'||inkTool==='none')return;e.preventDefault();touchRoom();c.setPointerCapture(e.pointerId);const p=point(e);if(inkTool==='laser'){upd({laser:{slide:S.slide,...p}});return}if(inkTool==='eraser'){const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();let ix=-1,dist=.035;list.forEach((st,i)=>{const d=distanceToStroke(st,p.x,p.y);if(d<dist){dist=d;ix=i}});if(ix>=0){const removed=list.splice(ix,1)[0];(inkRedo[S.slide]||(inkRedo[S.slide]=[])).push(removed);map[S.slide]=list;upd({drawings:map,liveInk:null})}drawInkCanvas();return}activeInk={slide:S.slide,points:[p],color:inkColor,width:inkWidth};drawInkCanvas()});c.addEventListener('pointermove',e=>{if(role!=='host')return;const p=point(e);if(inkTool==='laser'){const now=Date.now();if(now-inkLastWrite>75){inkLastWrite=now;upd({laser:{slide:S.slide,...p}})}return}if(!activeInk||activeInk.slide!==S.slide||inkTool!=='pen')return;e.preventDefault();activeInk.points.push(p);drawInkCanvas();const now=Date.now();if(now-inkLastWrite>100){inkLastWrite=now;upd({liveInk:{slide:S.slide,stroke:activeInk}})}});const finish=async()=>{if(!activeInk)return;const stroke=activeInk;activeInk=null;const map=Object.assign({},S.drawings||{}),list=(map[stroke.slide]||[]).slice();list.push(stroke);map[stroke.slide]=list.slice(-120);inkRedo[stroke.slide]=[];try{await upd({drawings:map,liveInk:null});drawInkCanvas()}catch(e){alertMsg('Chizma saqlanmadi. Qayta urinib ko‘ring.')}};c.addEventListener('pointerup',e=>{if(inkTool==='laser'){const slide=S.slide;setTimeout(()=>{if(S&&!S.ended&&S.laser&&S.laser.slide===slide)upd({laser:null})},1200)}finish()});c.addEventListener('pointercancel',finish);drawInkCanvas()}
-function undoInk(){const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice(),last=list.pop();if(!last)return;map[S.slide]=list;(inkRedo[S.slide]||(inkRedo[S.slide]=[])).push(last);touchRoom();upd({drawings:map,liveInk:null}).catch(()=>alertMsg('Ortga qaytarib bo‘lmadi.'))}
-function redoInk(){const stack=inkRedo[S.slide]||[],last=stack.pop();if(!last)return;const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();list.push(last);map[S.slide]=list;touchRoom();upd({drawings:map,liveInk:null}).catch(()=>alertMsg('Qaytarib bo‘lmadi.'))}
-function clearInk(){const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();if(!list.length)return;(inkRedo[S.slide]||(inkRedo[S.slide]=[])).push(...list);map[S.slide]=[];touchRoom();upd({drawings:map,liveInk:null}).catch(()=>alertMsg('Chizmalarni tozalab bo‘lmadi.'))}
-function sw(i){loc=Math.min(S.slides.length-1,Math.max(0,+i||0));draw()}
+function drawInkCanvas(){const c=$('#inkCanvas'),stage=$('#presentationStage');if(!c||!stage)return;const r=stage.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);c.style.width=r.width+'px';c.style.height=r.height+'px'}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);const W=c.width,H=c.height;const paths=inkList();const live=S.liveInk&&S.liveInk.slide===S.slide?S.liveInk.stroke:null;const all=[...paths,...(live?[live]:[]),...(activeInk&&activeInk.slide===S.slide?[activeInk]:[])];for(const p of all){if(!p.points||p.points.length<1)continue;x.beginPath();x.lineCap='round';x.lineJoin='round';x.strokeStyle=p.color||'#ff3030';x.globalAlpha=p.tool==='highlighter'?.34:1;x.lineWidth=(p.width||.006)*W*(p.tool==='highlighter'?2.6:1);x.moveTo(p.points[0].x*W,p.points[0].y*H);for(let j=1;j<p.points.length;j++)x.lineTo(p.points[j].x*W,p.points[j].y*H);if(p.points.length===1){x.lineTo(p.points[0].x*W+1,p.points[0].y*H+1)}x.stroke()}x.globalAlpha=1;const laser=$('#laserDot');if(laser){const l=S.laser;if(l&&l.slide===S.slide){laser.hidden=false;laser.style.left=(l.x*100)+'%';laser.style.top=(l.y*100)+'%'}else laser.hidden=true}}
+function setupInkCanvas(){const c=$('#inkCanvas');if(!c||c.dataset.ready)return;c.dataset.ready='1';const point=e=>{const r=c.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}};c.addEventListener('pointerdown',e=>{if(role!=='host'||inkTool==='none')return;e.preventDefault();e.stopPropagation();c.setPointerCapture(e.pointerId);const p=point(e);if(inkTool==='laser'){activeInk={slide:S.slide,points:[p],color:'#ff3038',width:.01,laser:true};upd({laser:{slide:S.slide,...p}});drawInkCanvas();return}if(inkTool==='eraser'){eraseAt(p);return}activeInk={slide:S.slide,points:[p],color:inkColor,width:inkWidth,tool:inkTool};drawInkCanvas()});c.addEventListener('pointermove',e=>{if(role!=='host')return;const p=point(e);if(inkTool==='laser'){const now=Date.now();if(now-inkLastWrite>100){inkLastWrite=now;upd({laser:{slide:S.slide,...p}})}drawInkCanvas();return}if(!activeInk||activeInk.slide!==S.slide||inkTool==='eraser'||inkTool==='none')return;e.preventDefault();{const lp=activeInk.points[activeInk.points.length-1];if(Math.hypot(p.x-lp.x,p.y-lp.y)<.002)return}activeInk.points.push(p);drawInkCanvas();const now=Date.now();if(now-inkLastWrite>180){inkLastWrite=now;upd({liveInk:{slide:S.slide,stroke:activeInk}})}});const finish=async()=>{if(!activeInk)return;if(activeInk.laser){const last=activeInk.points[activeInk.points.length-1];activeInk=null;upd({laser:{slide:S.slide,...last}});setTimeout(()=>{if(S&&S.laser&&S.laser.slide===S.slide)upd({laser:null})},1300);return}const stroke=activeInk;activeInk=null;const map=Object.assign({},S.drawings||{}),list=(map[stroke.slide]||[]).slice();list.push(stroke);map[stroke.slide]=list.slice(-100);redoStack=[];try{await upd({drawings:map,liveInk:null});drawInkCanvas()}catch(e){alertMsg('Chizma saqlanmadi. Internetni tekshiring.')}};c.addEventListener('pointerup',finish);c.addEventListener('pointercancel',finish);c.addEventListener('lostpointercapture',finish);drawInkCanvas()}
+function eraseAt(p){const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();if(!list.length)return;let best=-1,dist=.035;list.forEach((st,i)=>(st.points||[]).forEach(q=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<dist){dist=d;best=i}}));if(best>=0){redoStack.push(list.splice(best,1)[0]);map[S.slide]=list;upd({drawings:map,liveInk:null});drawInkCanvas()}}
+function undoInk(){const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();if(!list.length)return;redoStack.push(list.pop());map[S.slide]=list;upd({drawings:map,liveInk:null});drawInkCanvas()}
+function redoInk(){if(!redoStack.length)return;const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();list.push(redoStack.pop());map[S.slide]=list;upd({drawings:map,liveInk:null});drawInkCanvas()}
+function clearInk(){const map=Object.assign({},S.drawings||{}),list=(map[S.slide]||[]).slice();if(!list.length)return;redoStack.push(...list);map[S.slide]=[];upd({drawings:map,liveInk:null});drawInkCanvas()}
+function sw(i){loc=Math.min(S.slides.length-1,Math.max(0,i));draw()}
+function setupSlideSwipe(){const st=$('#presentationStage');if(!st||st.dataset.swipeReady)return;st.dataset.swipeReady='1';let sx=0,sy=0;st.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});st.addEventListener('touchend',e=>{if(!S||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<=55||Math.abs(dx)<=Math.abs(dy)*1.25)return;if(role==='stu'&&S.free)sw((loc!=null?loc:S.slide)+(dx<0?1:-1));else if(role==='host'&&inkTool==='none')go(dx<0?1:-1)},{passive:true})}
 async function reveal(){const i=S.q;revealed=i;let c=S.qs[i].c;if(c==null){const k=lget('key'+code);c=(k.length?k:KEY||[])[i]}
  if(c==null){alertMsg('Javoblar kaliti bu qurilmada yo‘q.');return}
  try{await upd({phase:'r',rAt:Date.now(),qs:S.qs.map((x,n)=>n==i?{q:x.q,o:x.o,c}:x)})}catch(e){revealed=-1;alertMsg('Yuborilmadi, qayta urinib ko‘ring.')}}
 function nextQ(){detail=false;if(S.q+1>=S.qs.length)return upd({phase:'end'});upd({phase:'q',q:S.q+1,start:Date.now()})}
 function startQ(){revealed=-1;upd({phase:'q',q:0,start:Date.now()})}
 function drawQuizHost(v){const q=S.qs[S.q];
- if(S.phase=='lobby')v.h=`<div class="card"><h2>Kutish xonasi</h2><label class="mu"><input type="checkbox" style="width:auto" ${S.auto?'checked':''} onchange="upd({auto:this.checked})"> Natijadan keyin 8 soniyada avtomatik keyingi savolga o‘tish</label><h3>Qo‘shilganlar: ${players.length}</h3>${roster()}<button class="go" onclick="startQ()" ${players.length?'':'disabled'}>Boshlash (${S.qs.length} savol)</button></div>`;
+ if(S.phase=='lobby')v.h=`<div class="card"><h2>Kutish xonasi</h2><div class="lobby"><div><div class="mu">PIN</div><div class="pin">${esc(code)}</div></div><div class="qrb" id="lobbyQr"></div></div><label class="mu"><input type="checkbox" style="width:auto" ${S.auto?'checked':''} onchange="upd({auto:this.checked})"> Natijadan keyin 8 soniyada avtomatik keyingi savolga o‘tish</label><h3>Qo‘shilganlar: ${players.length}</h3>${roster()}<button class="go" onclick="startQ()" ${players.length?'':'disabled'}>Boshlash (${S.qs.length} savol)</button></div>`;
  else if(S.phase=='q'||S.phase=='r'){const ans=answers.filter(a=>a.q==S.q&&players.some(p=>p.id==a.p));const rv=S.phase=='r';
   v.h=`<div class="card">${qHead(!rv)}<h2 class="uc">${esc(q.q)}</h2>
-  <div class="opts" style="margin-top:10px">${q.o.map((o,i)=>{const n=ans.filter(a=>a.c==i).length,pc=ans.length?Math.round(100*n/ans.length):0;return`<div class="opt o${i} ${rv&&i!=q.c?'dim':''} ${rv&&i==q.c?'right':''}">${rv?`<i class="pb" style="width:${pc}%"></i>`:''}<span class="ot">${'ABCD'[i]}. ${esc(o)}</span>${rv?`<span class="cnt">${n} kishi · ${pc}%</span>`:''}</div>`}).join('')}</div>
+  <div class="opts" style="margin-top:10px">${q.o.map((o,i)=>{const n=ans.filter(a=>a.c==i).length,pc=ans.length?Math.round(100*n/ans.length):0;return`<div class="opt o${i} ${rv&&i!=q.c?'dim':''} ${rv&&i==q.c?'right':''}" style="--i:${i}">${rv?`<i class="pb" style="width:${pc}%"></i>`:''}<span class="ot">${'ABCD'[i]}. ${esc(o)}</span>${rv?`<span class="cnt">${n} kishi · ${pc}%</span>`:''}</div>`}).join('')}</div>
   <p class="mu">Javob berdi: ${ans.length} / ${players.length}</p>${rv?`<p><b class="okc">To‘g‘ri:</b> ${nm(ans,q.c,1)}</p><p><b class="noc">Noto‘g‘ri:</b> ${nm(ans,q.c,0)}</p>`:''}${rv?'<h2>Reyting</h2>'+lbHtml(5)+`<button class="s" onclick="detail=!detail;draw()">${detail?'Batafsilni yopish':'Batafsil (hammasi)'}</button><button onclick="nextQ()">${S.q+1>=S.qs.length?'Yakuniy natija':'Keyingi savol →'}</button>${S.auto&&!detail?'<p class="mu">Avtomatik o‘tish: <b id="ad">8</b> s</p>':''}${detail?detailHtml(q):''}`:'<button class="s" onclick="reveal()">Javobni ko‘rsatish</button>'}</div>`;}
- else v.h=`<div class="card"><h2> Yakuniy reyting</h2>${podium()}${lbHtml(10)}${hardHtml()}${allBadges()}${endBtn()}</div>`}
+ else v.h=`<div class="card"><h2><span aria-hidden="true">🏆</span> Yakuniy reyting</h2>${podium()}${lbHtml(10)}${hardHtml()}${allBadges()}${endBtn()}</div>`}
 async function pick(i){const q=S.q;if(pending[q]||answers.some(a=>a.q==q&&a.p==me.id)||remaining()<=0)return;
  pending[q]=true;const d=db.doc(`sessions/${code}/answers/${me.id}`),v={['q'+q]:{c:i,ms:Math.min(S.t*1000,Math.max(0,Date.now()-seenAt))}};draw();
  try{if((await d.get()).exists)await d.update(v);else await d.set(v)}catch(e){pending[q]=false;draw();alertMsg('Javob yuborilmadi, qayta bosing.')}}
 function drawQuizStu(v){
- if(S.phase=='lobby'){v.h=`<div class="card"><h2>Salom, ${esc(me.name)}!</h2><p>Ustoz testni boshlashini kuting…</p></div>`;return}
- if(S.phase=='end'){const l=lbData(),r=l.findIndex(p=>p.id==me.id)+1;v.h=`<div class="card"><h2>Test tugadi</h2><p>Sizning o‘rningiz: <b>${r}</b> · Ball: <b>${(l[r-1]||{}).s||0}</b></p>${badgeHtml(me.id)}${lbHtml(5)}</div>`;return}
+ if(S.phase=='lobby'){const mp=players.find(p=>p.id==me.id)||{};v.h=`<div class="card wait">${avB(mp.av,me.name)}<h2>Salom, ${esc(me.name)}!</h2><p>Ustoz testni boshlashini kuting…</p><div class="dots"><i></i><i></i><i></i></div></div>`;return}
+ if(S.phase=='end'){const l=lbData(),r=l.findIndex(p=>p.id==me.id)+1;v.h=`<div class="card"><h2>Test tugadi</h2>${podium()}<p class="medal" style="font-size:44px;text-align:center">${['','🥇','🥈','🥉'][r]||''}</p><p>Sizning o‘rningiz: <b>${r}</b> · Ball: <b data-cu="${(l[r-1]||{}).s||0}" data-k="myend">${(l[r-1]||{}).s||0}</b></p>${badgeHtml(me.id)}${lbHtml(5)}</div>`;return}
  const q=S.qs[S.q],mine=answers.find(a=>a.q==S.q&&a.p==me.id);
- if(S.phase=='q'){v.h=`<div class="card">${qHead(true)}<h2 class="uc">${esc(q.q)}</h2></div>`+(mine||pending[S.q]?'<div class="card">Javobingiz yuborildi! Boshqalarni kuting…</div>':`<div class="opts">${q.o.map((o,i)=>`<button class="opt o${i}" onclick="pick(${i})">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`)}
- else{const ok=mine&&mine.c==q.c,LB=lbData();let ix=LB.findIndex(p=>p.id==me.id);const l=LB[ix]||{s:0,g:0,st:0},nx=ix>0?LB[ix-1]:null;ix=Math.max(ix,0);
- v.h=`<div class="card"><h2 class="${ok?'okc':'noc'}">${!mine?'Javob bermadingiz':ok?'To‘g‘ri':'Noto‘g‘ri'}</h2><p>To‘g‘ri javob: <b class="uc">${esc(q.o[q.c])}</b></p><p class="big3 ${l.g<0?'noc':'okc'}">${l.g>0?'+':''}${l.g}</p>${medal(mine,q)}<p>O‘rningiz: <b>${ix+1}</b> / ${LB.length} · Jami: <b>${l.s}</b>${l.st>1?` · ketma-ket: <b>${l.st}</b>`:''}</p><p class="mu">${nx?'Oldingi o‘ringacha: '+(nx.s-l.s)+' ball':'Siz birinchisiz'}</p>${badgeHtml(me.id)}</div>`}
+ if(S.phase=='q'){v.h=`<div class="card">${qHead(true)}<h2 class="uc">${esc(q.q)}</h2></div>`+(mine||pending[S.q]?'<div class="card wait"><p>Javobingiz yuborildi! Boshqalarni kuting…</p><div class="dots"><i></i><i></i><i></i></div></div>':`<div class="opts">${q.o.map((o,i)=>`<button class="opt o${i}" style="--i:${i}" onclick="pick(${i})"><span class="ot">${'ABCD'[i]}. ${esc(o)}</span></button>`).join('')}</div>`)}
+ else{const ok=mine&&mine.c==q.c,LB=lbData(),PL=lbData(S.q);let ix=LB.findIndex(p=>p.id==me.id);const l=LB[ix]||{s:0,g:0,st:0},nx=ix>0?LB[ix-1]:null;ix=Math.max(ix,0);const pi=PL.findIndex(p=>p.id==me.id),dr=pi>=0&&S.q>0?pi-ix:0;
+ v.h=`<div class="card res ${ok?'good':'bad'}"><div class="bigic">${ok?CHK:CRS}</div><h2 class="${ok?'okc':'noc'}">${!mine?'Javob bermadingiz':ok?'To‘g‘ri':'Noto‘g‘ri'}</h2><p>To‘g‘ri javob: <b class="uc">${esc(q.o[q.c])}</b></p><p class="big3 ${l.g<0?'noc':'okc'}" data-cu="${Math.abs(l.g)}" data-pre="${l.g>0?'+':l.g<0?'-':''}" data-k="g${S.q}">${l.g>0?'+':''}${l.g}</p>${medal(mine,q)}<p>O‘rningiz: <b>${ix+1}</b> / ${LB.length}${dr?` <span class="rank ${dr>0?'rk-up':'rk-dn'}">${dr>0?'▲':'▼'} ${Math.abs(dr)}</span>`:''} · Jami: <b data-cu="${l.s}" data-k="t${S.q}">${l.s}</b>${l.st>1?` · ketma-ket: <b>${l.st}</b> <span class="flame">🔥</span>`:''}</p><p class="mu">${nx?'Oldingi o‘ringacha: '+(nx.s-l.s)+' ball':'Siz birinchisiz'}</p>${badgeHtml(me.id)}</div>`}
 }
 </script></body></html>

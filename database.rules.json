@@ -7,7 +7,8 @@
           ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && ((!data.exists() && newData.child('ownerUid').val() == auth.uid) || (data.exists() && data.child('ownerUid').val() == auth.uid))",
           "players": {
             "$playerUid": {
-              ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+              ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)",
+              ".validate": "!newData.exists() || (newData.child('name').isString() && newData.child('name').val().length <= 40)"
             }
           },
           "answers": {
@@ -17,7 +18,8 @@
           },
           "asks": {
             "$askId": {
-              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)",
+              ".validate": "!newData.exists() || (newData.child('t').isString() && newData.child('t').val().length <= 200)"
             }
           },
           "votes": {
@@ -28,6 +30,12 @@
           "polls": {
             "$pollId": {
               ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+            }
+          },
+          "reacts": {
+            "$playerUid": {
+              ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)",
+              ".validate": "!newData.exists() || (newData.child('e').isString() && newData.child('e').val().length <= 8)"
             }
           }
         }

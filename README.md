@@ -1,46 +1,38 @@
-# EDU SMART Presenter V4
+# EDU SMART — V5
 
-Professional classroom interface update for the existing EDU SMART Firebase + Vercel project.
+## Nimalar tuzatildi (V4 dagi xatolar)
+- **Til almashtirish (RU/EN) butunlay ishlamasdi.** Ikkita `tr()` funksiyasi to‘qnashgan edi; endi taqdimot menyusi `pt()` ga o‘tkazildi va hamma joyda bitta til (`lang`) ishlaydi.
+- **Test rejimida «Yakunlash», «Orqaga», «Chiqish» tugmalari ko‘rinmasdi** (CSS hammasini yashirgan edi). Endi faqat taqdimot rejimida yashirin.
+- **Test kutish xonasida PIN va QR ko‘rinmasdi.** Endi katta PIN + QR darhol ko‘rinadi.
+- Test rejimida ishlamaydigan «☰» tugmasi olib tashlandi; xona kodi sarlavhaga ko‘chirildi.
+- Taqdimotda **so‘rovnoma va savol-javob (upvote bilan) yo‘qolib qolgan edi** — qayta tiklandi (pastda).
+- Qalam chizig‘i kengligi bo‘yicha bir xil emasdi (vertikal chiziqlar qalinroq edi) — tuzatildi; marker endi haqiqiy marker qalinligida; nuqtalar siyraklashtirilib Firebase yuklamasi kamaytirildi.
+- Host ekranida har bir javobda karta «miltillab» qayta chizilardi — animatsiya faqat bosqich almashganda ishlaydi.
+- Talaba variantlaridagi matn (masalan «Test») tarjima qilinib ketardi — endi foydalanuvchi matni tarjimadan himoyalangan.
+- Dars tugaganda slayd rasmlari bazadan o‘chiriladi (joy tejash). PDF slayd sifati oshirildi.
+- Xabarlar (toast) modal oynalar ustida ko‘rinadi, muvaffaqiyat xabarlari yashil.
 
-## Included in V4
+## Yangi imkoniyatlar
+- Kirish animatsiyasi, jonli fon, gradient kartalar, tugmalarda to‘lqin (ripple) effekti.
+- Test: variantlar ketma-ket paydo bo‘ladi, taymer rangi (yashil→sariq→qizil) va oxirgi 5 soniyada tik-tak tovushi, to‘g‘ri/noto‘g‘ri uchun animatsiyali belgi, ball sanalishi, reyting o‘zgarishi (▲/▼), seriya olovi 🔥, konfetti, tebranish (vibratsiya).
+- G‘oliblar podiumi: toj, nurlar, konfetti, ball sanalishi.
+- Taqdimot: slayd almashish animatsiyasi, yuqorida progress chizig‘i, to‘liq ekranda ustoz uchun to‘liq sahna.
+- **Reaksiyalar** (👍❤️🔥👏😮❓): talaba yuboradi, ustoz ekranida suzib chiqadi. «❓» ko‘paysa ustozda «tushunmadi» belgisi chiqadi.
+- **So‘rovnoma** (tayyor shablonlar bilan) va **Savol va fikrlar** paneli — upvote, ustoz o‘chira oladi, o‘qilmagan savollar soni.
+- Menyuda tovush va mavzu (avto/qorong‘i/yorug‘) almashtirish.
 
-- Single classroom menu; duplicate site hamburger and legacy toolbar are hidden while a presentation room is open.
-- Compact room-code badge at the upper-left on teacher and student screens; tap it to open the QR code.
-- Teacher presenter view with slide navigator, highlighted live slide, large active slide, and next-slide preview.
-- Student clean slide view with a small room menu; students can leave without seeing teacher controls.
-- Optional student self-browsing with swipe/keyboard/previous-next controls and a one-tap return to the teacher's live slide.
-- Drawing tools in the teacher menu: pen, laser, point eraser, color, thickness, undo, redo, clear all, and close drawing mode.
-- Drawing state is stored per slide and synchronized to students through Firebase Realtime Database.
-- Fullscreen toggle does not force landscape orientation; the device can remain portrait or rotate naturally.
-- Room code uses six uppercase letters/numbers to reduce accidental entry into another room.
-- Teacher identity is checked against the session owner before restoring a saved host session.
-- Student exit removes only that student's participant record; teacher end closes the room for everyone.
-- Teacher inactivity warning and automatic room closure after 30 minutes without interaction. Activity updates the session timestamp for safe resume checks.
-- Responsive layout for phones, tablets, computers, and classroom displays; native pinch zoom remains available on student slides.
+## Joylashtirish
+1. `index.html`, `config.js`, `database.rules.json` fayllarini GitHub repodagilar bilan almashtiring (nomlar o‘zgarmasin).
+2. **Muhim:** Firebase Console → Realtime Database → Rules bo‘limiga yangi `database.rules.json` ni qo‘ying va Publish qiling (reaksiyalar uchun `reacts` yo‘li qo‘shilgan).
+3. Vercel/Netlify avtomatik yangi versiya chiqaradi.
 
-## Deploy
+## Foydalanish eslatmalari (UI da izoh yo‘q, shu yerda)
+- O‘qituvchi xona yaratganda Google akkaunti orqali tasdiqlanadi; talabalar PIN yoki QR orqali anonim kiradi.
+- PPTX import animatsiya va maketni to‘liq saqlamaydi — aniq ko‘rinish uchun PDF yuklang.
+- Ustoz 30 daqiqa harakatsiz bo‘lsa xona avtomatik yopiladi.
+- Qalam: menyudan tanlang, slayd ustida chizing; chizmalar har bir slaydda alohida saqlanadi.
 
-Upload these files to the existing GitHub repository connected to Vercel, keeping the exact filenames:
-
-- `index.html`
-- `config.js`
-- `database.rules.json`
-- `README.md`
-
-Commit to the `main` branch and wait for the Vercel Production deployment to show **Ready**. Then open the production domain and hard-refresh once.
-
-## Firebase
-
-`config.js` contains the public web-app configuration for the existing EDU SMART Firebase project. It is not a service-account key.
-
-Apply `database.rules.json` in Firebase Realtime Database → Rules. Keep authenticated access; do not replace these rules with public read/write access. Google sign-in must be enabled for teachers, anonymous sign-in for students, and the Vercel production domain must be listed under Firebase Authentication → Settings → Authorized domains.
-
-## File-format fidelity
-
-- PDF: rendered page-by-page, preserving the original page design.
-- PPTX: the current browser parser extracts text and limited images; it does **not** reproduce every PowerPoint font, layout, transition, animation, or shape exactly. Exporting PPTX to PDF before upload is the reliable way to preserve the original design.
-- Legacy PPT: convert to PDF or PPTX before upload.
-
-## Before a real lecture
-
-Run a short two-device check: create a room as the teacher, join from a student phone, change slides, draw/erase/undo/redo, enable student self-browsing, return to the teacher slide, test fullscreen, remove a participant, and end the room. Verify the Vercel production domain is authorized in Firebase.
+## Bilinadigan cheklovlar
+- Test javoblari va javob vaqti (`ms`) talaba brauzeridan yuboriladi; texnik foydalanuvchi uni o‘zgartirishi mumkin. Jiddiy imtihon uchun server tomonida tekshiruv kerak bo‘ladi.
+- Sahifa CDN (qrcode, pdf.js, Firebase) ga bog‘liq — internet bo‘lmasa ishlamaydi.
+- Ikki qurilmada jonli sinov (ustoz + talaba) sinfda ishlatishdan oldin baribir tavsiya etiladi.

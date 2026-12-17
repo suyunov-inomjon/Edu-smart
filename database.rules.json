@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "c": {
+      "sessions": {
+        "$sessionId": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && ((!data.exists() && newData.child('ownerUid').val() == auth.uid) || (data.exists() && data.child('ownerUid').val() == auth.uid))",
+          "players": {
+            "$playerUid": {
+              ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+            }
+          },
+          "answers": {
+            "$playerUid": {
+              ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+            }
+          },
+          "asks": {
+            "$askId": {
+              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+            }
+          },
+          "votes": {
+            "$voteId": {
+              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+            }
+          },
+          "polls": {
+            "$pollId": {
+              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

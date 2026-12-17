@@ -20,4 +20,5 @@ The app writes drawing state to the session record (`drawings`, `liveInk`, `lase
 - Browser fullscreen and orientation locking require a user gesture and vary by mobile browser.
 - Marker strokes are synchronized during drawing and saved per slide. The laser pointer position is transient.
 - The current in-browser PPTX parser extracts text and some images; it does not preserve all PowerPoint layouts, fonts, transitions, or animations. For faithful PPT/PPTX rendering, convert slides to PDF using a server-side office renderer before presenting. PDF page rendering preserves the page appearance.
-- Test with two authenticated devices before using in a live lecture.
+ - Test with two authenticated devices before using in a live lecture.
+

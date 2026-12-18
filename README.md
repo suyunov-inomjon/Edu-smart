@@ -88,3 +88,12 @@
 - Tugmalar bosilganda oqarib ketmaydi; Oldingi/Keyingi bir xil.
 - To‘liq ekranda ustoz: tepada signal + batareya, pastda ‹ ⬜chiqish ›.
 - Menyu rangi ko‘k-firuza.
+
+## V11
+- Qora (dark) skrinshotlar avtomatik oqartiriladi (menyudan o‘chirish mumkin).
+- Ustoz zoomi hamma talabalarda sinxron.
+- Menyudan oldingi/keyingi va fayl qo‘shish olib tashlandi; Pauza ikonkasi yangi; faol tugmalar belgilanadi.
+
+## V12
+- Barcha chiqish/yakunlash tugmalari tasdiq so‘raydi.
+- Tarix 7 kundan keyin avtomatik tozalanadi.

@@ -36,3 +36,16 @@
 - Test javoblari va javob vaqti (`ms`) talaba brauzeridan yuboriladi; texnik foydalanuvchi uni o‘zgartirishi mumkin. Jiddiy imtihon uchun server tomonida tekshiruv kerak bo‘ladi.
 - Sahifa CDN (qrcode, pdf.js, Firebase) ga bog‘liq — internet bo‘lmasa ishlamaydi.
 - Ikki qurilmada jonli sinov (ustoz + talaba) sinfda ishlatishdan oldin baribir tavsiya etiladi.
+
+## V6 yangiliklari
+
+- **Til** menyuda: O'zbekcha / Русский / English (menyu ichida, ochiladigan blok).
+- **Mavzu**: Avto / Yorug' / Qorong'i — yangi palitra, silliq almashish.
+- **So'rovnoma va Savol-javob olib tashlandi.**
+- **Zoom**: ustoz ham, talaba ham slaydni ikki barmoq bilan kattalashtirib/kichiklashtiradi. Ikki marta bosish — 2.6×. Kompyuterda Ctrl+g'ildirak yoki + / − / 0.
+- **To'liq ekran**: pastdagi "To'liq ekran" tugmasi bosilganda faqat taqdimot ko'rinadi. Ekranga bitta bosish — tepada "Xonadan chiqish", pastda "To'liq ekrandan chiqish" chiqadi; yana bosish — hammasi yashirinadi. Boshqa joyda o'z-o'zidan to'liq ekranga o'tmaydi.
+- **Fayl qo'shish**: slaydlar ro'yxati oxiridagi "＋ Fayl qo'shish" (PDF, PPTX, DOCX, rasm, matn) — dars paytida slaydlar oxiriga qo'shiladi.
+- **Test**: ustoz "👁 To'g'ri javobni ko'rish" bilan javobni faqat o'zi ko'radi (savol tugamaydi); "Savolni yakunlash" bilan hammaga ko'rsatadi.
+- **Ball**: noto'g'ri yoki javobsiz uchun minus yo'q, ball nolga tushmaydi. Javob bermagan talabaga neytral "⏱ Javob bermadingiz" ko'rsatiladi.
+- **Ism eslab qolinadi**: qurilma ismni saqlaydi va keyingi safar avtomatik qo'shiladi. Test kutish xonasida "✎ Ismni o'zgartirish" orqali ustoz boshlamaguncha o'zgartirish mumkin.
+- Slayd rasmlari 1600 px (WebP) sifatida saqlanadi va faqat kerak bo'lganda yuklanadi. Rasm hajmi kattaroq bo'lgani uchun Firebase kvotasini kuzatib boring.

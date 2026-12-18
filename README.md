@@ -97,3 +97,9 @@
 ## V12
 - Barcha chiqish/yakunlash tugmalari tasdiq so‘raydi.
 - Tarix 7 kundan keyin avtomatik tozalanadi.
+
+## V13
+- **Zoom "Hamma uchun" tugmasi:** ustoz zoom qilganda 1.2×, 2.2× kabi belgi ustida "👥 Hamma uchun" tugmasi chiqadi. Yoqilmagan bo‘lsa zoom faqat ustozda qoladi. Yoqilsa, ustozning joyi va kattaligi hamma talabalarda ko‘rinadi. Zoom qaytarilsa, slayd almashsa yoki tugma o‘chirilsa, talabalarda ham qaytadi. Talaba o‘zi ham zoom qila oladi; ustoz keyingi safar zoom qilganda talabaning zoomi ustoznikiga almashadi.
+- **Pauza ikonkasi:** toza ⏸ (davom ettirishda ▶).
+- **Yoqilgan tugmalar:** menyuda sariq ramka + yashil fon (Pauza, Yuklab olish, Mustaqil varaqlash, Qora rasmni oqartirish).
+- Qora rasmni avtomatik oqartirish va menyudan oldingi/keyingi, "Fayl qo‘shish" olib tashlanishi V11 dan saqlangan; slayd oxiridagi ＋ qoldi.

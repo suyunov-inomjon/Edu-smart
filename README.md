@@ -62,3 +62,18 @@
 - 30 daqiqalik avtomatik yopish ogohlantirishi olib tashlandi.
 - Ismni kiritishda ranglar bir qatorda.
 - **Muhim:** `database.rules.json` ni Firebase Realtime Database > Rules ga qayta joylang. Ustoz Google hisobi bilan kirishi shart. Yozishlar endi butun xonani qayta yozmaydi (permission_denied xatosini oldini oladi).
+
+## V8 yangiliklari
+
+- **Asosiy tuzatish:** sahifa yangilanganda Google hisobi anonimga almashib qolayotgan edi (xona yo'qolishi va "Google hisobi bilan kirmagansiz" xatosi shundan). Endi hisob saqlanadi, sahifa yangilansa yoki internet uzilsa ustoz xonaga avtomatik qaytadi.
+- Faol xona bor bo'lsa yangisini ochishda so'raladi: "Ha, kirish" yoki "Yo'q, yangi ochaman" (eskisi yopiladi).
+- 30 daqiqa faollik bo'lmasa "Xona hali kerakmi?" va 30 soniyalik sanoq chiqadi. Ekranga tegish yoki ✕ davom ettiradi, aks holda xona yopiladi. Har 30 daqiqada takrorlanadi.
+- Ustoz uzoq vaqt (35 daqiqa) aloqada bo'lmasa xona yopiladi; qaytganda "Siz xonadan chiqdingiz" (OK) chiqadi.
+- Barcha eski xonalar yopilgan hisoblanadi (V8 dan oldin ochilganlar). Xohlasangiz Firebase Console da `c/sessions` ni o'chirib tozalang.
+- Slayd tanlaganda qator joyida qoladi. Faol slaydda ‹ › (joyini almashtirish) va 🗑 (o'chirish) tugmalari bor; "＋ Fayl qo'shish" yangi slaydlarni qo'shadi. Pauzada ham slaydlarni tartiblash mumkin.
+- Yuqori chapda xona kodi (#123456); bosilsa katta ko'rinadi. Yonida internet sifati: 1-2 chiziq qizil, 3-4 sariq, 5 yashil, ms bilan.
+- "● Jonli" yashil. Ustoz menyusida "Yuklab olish: ruxsat" — yoqilsa talabada ⬇ tugmasi chiqadi.
+- Yuklanish foizi ko'rsatiladi. Slayd rasmlari 1920 px; talabalarga barcha slaydlar oldindan yuklanadi (tezroq almashadi).
+- Tarix (menyu): qachon qaysi xonaga kirilgani, testdagi o'rin va ball (shu qurilmada saqlanadi).
+- Telefon, kompyuter va katta ekranlarga moslashuv yaxshilandi; zoom paytida 1× tugmasi bor.
+- Firebase qoidalarini o'zgartirish shart emas.

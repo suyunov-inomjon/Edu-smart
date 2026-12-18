@@ -49,3 +49,16 @@
 - **Ball**: noto'g'ri yoki javobsiz uchun minus yo'q, ball nolga tushmaydi. Javob bermagan talabaga neytral "⏱ Javob bermadingiz" ko'rsatiladi.
 - **Ism eslab qolinadi**: qurilma ismni saqlaydi va keyingi safar avtomatik qo'shiladi. Test kutish xonasida "✎ Ismni o'zgartirish" orqali ustoz boshlamaguncha o'zgartirish mumkin.
 - Slayd rasmlari 1600 px (WebP) sifatida saqlanadi va faqat kerak bo'lganda yuklanadi. Rasm hajmi kattaroq bo'lgani uchun Firebase kvotasini kuzatib boring.
+
+## V7 yangiliklari
+
+- Chizish (qalam/marker/laser) olib tashlandi.
+- Faqat yorug' mavzu (qorong'i rejim olib tashlandi).
+- Ustoz uchun **Pauza**: talabalar ekranida "Ustoz tanaffus qildi" chiqadi, ustoz fayl qo'shishi yoki slaydni o'zgartirishi mumkin.
+- Xona kodi menyuga ko'chirildi (ustoz menyusining yuqorisida + QR).
+- Talaba ekranida faqat "Xonadan chiqish" va "To'liq ekran" qoldi (reaksiya va til olib tashlandi).
+- **Kuzatuvchilar ro'yxati**: yashil nuqta = onlayn (sahifa ochiq va ko'rinib turibdi), kulrang = sahifadan chiqqan yoki boshqa ilovada. Ustoz bu yerdan chiqarib yuboradi.
+- Xonani yakunlash/chiqarish natijasi aniq ko'rsatiladi; xato bo'lsa sababi yoziladi.
+- 30 daqiqalik avtomatik yopish ogohlantirishi olib tashlandi.
+- Ismni kiritishda ranglar bir qatorda.
+- **Muhim:** `database.rules.json` ni Firebase Realtime Database > Rules ga qayta joylang. Ustoz Google hisobi bilan kirishi shart. Yozishlar endi butun xonani qayta yozmaydi (permission_denied xatosini oldini oladi).

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><title>EDU SMART</title>
+<html lang="uz" data-theme="light"><head><meta charset="utf-8"><title>EDU SMART</title>
 <meta name="description" content="EDU SMART: universitet uchun interaktiv dars va test platformasi. Ustoz jonli dars (slaydlar) va Kahoot kabi viktorina o‘tkazadi, talabalar telefonidan kod yoki QR orqali qo‘shiladi. Quiz Battle, Live Classroom, jonli reyting. Saqlangan testlar kutubxonasi, test tarixi, g‘oliblar podiumi, tovushlar va universitet logotipi.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1f6;--card:#fff;--tx:#0f1b2d;--mu:#5b6b82;--br:#d5dbe6;--in:#f6f8fb;--nav:#0b2545;--pr:#123b7a;--gold:#b8860b;--no:#9b1c1c;--okc:#166534;color-scheme:light}
@@ -419,6 +419,31 @@ body.immersive .presentation-stage{position:fixed;inset:0;width:100vw;height:100
 body:has(.presenter-menu.open):not(.immersive) .es-bottom{display:none}
 .slide-navigator{overflow-y:auto}.slide-thumb{flex:none}.slide-thumb .thumb-preview{height:72px}
 
+
+#ask{z-index:700}#toast{z-index:800;max-width:460px;line-height:1.35}
+#ask .box.info h3{margin:0 0 8px;font-size:19px}#ask .box.info.err h3{color:var(--no)}#ask .box.info p{font-weight:500;line-height:1.45}#ask .box.info .ok{width:100%;margin:0}
+#av{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex-wrap:nowrap!important}
+#av .swt{width:100%;min-width:0;height:auto;aspect-ratio:1;padding:0;margin:0}
+body.presenter-mode .es-room-code,body.presenter-mode .es-dock{display:none!important}
+.plist{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:52vh;overflow:auto}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--in);border:1px solid var(--br);color:var(--tx)}
+.prow.off{opacity:.62}.prow .cn{flex:1;font-weight:700}.prow .pst{font-size:12px;color:var(--mu)}.prow.on .pst{color:#16a34a;font-weight:700}
+.pav{position:relative;display:inline-flex}.pdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9aa7b8}
+.pav .pdot{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border:2px solid var(--card,#fff)}
+.pdot.on{background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:pdp 1.8s infinite}@keyframes pdp{to{box-shadow:0 0 0 7px #22c55e00}}
+.pcount{display:flex;align-items:center;gap:8px;font-size:16px;margin:4px 0}
+.prow .x{margin:0;padding:6px 10px;min-width:34px;font-size:13px;background:transparent!important;color:var(--no);box-shadow:none!important;border:1px solid var(--br)}.prow .x.arm{background:var(--no)!important;color:#fff}
+.es-code-card.people{max-height:86vh;overflow:auto;width:min(460px,94vw)}
+.roomhead{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 10px;border-radius:14px;background:#14233a;border:1px solid #40516a;color:#e2e8f0}
+.roomhead span{font-size:12px;opacity:.7}.roomhead b{flex:1;font-size:24px;letter-spacing:3px}.roomhead button{margin:0;padding:8px 12px}
+.people-btn{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0;background:#14233a!important;color:#e2e8f0;border:1px solid #40516a;box-shadow:none!important}
+.people-btn span{display:flex;align-items:center;gap:8px}.people-btn b{color:#22c55e}
+.presenter-menu .es-menu-grid .danger{grid-column:auto}
+.pausev{position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,#0b1d3acc,#050b16f2);backdrop-filter:blur(14px);color:#fff;padding:24px}
+.pausev b{font-size:64px;display:block;animation:pdp2 2s ease-in-out infinite}@keyframes pdp2{50%{transform:scale(1.12)}}
+.pausev h2{color:#fff;margin:10px 0 4px}.pausev p{opacity:.8;margin:0}
+.pausebar{margin:8px 0;padding:8px 12px;border-radius:12px;background:#f59e0b22;border:1px solid #f59e0b;color:#b45309;font-weight:700;text-align:center}
+
 </style><meta name="theme-color" content="#0b2545"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2545'/%3E%3Cpath d='M36 8L16 36h14l-2 20 20-28H34z' fill='%23ffd25a'/%3E%3C/svg%3E"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><button id="burger" aria-label="Menyu" onclick="openMenu()"><span></span><span></span><span></span></button><main id="app"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -455,10 +480,10 @@ function resetCfg(){['n','c','logo','mute'].forEach(k=>delete CFG[k]);lset('cfg'
 function setHtml(){return `<div class='card'><h2>Sozlamalar</h2><p class='mu'>Universitet nomi</p><input id='cn' maxlength='40' value='${esc(CFG.n||'')}' placeholder='Masalan: TATU'><p class='mu'>Asosiy rang</p><input id='cc' type='color' value='${esc(CFG.c||'#123b7a')}' style='height:48px;padding:4px'><p class='mu'>Logotip (rasm)</p><input id='cl' type='file' accept='image/*'><label class='sw'><span>Tovushlar</span><input type='checkbox' id='cm' ${CFG.mute?'':'checked'}><i class='tg'></i></label><button onclick='saveCfg()'>Saqlash</button><button class='s' onclick='resetCfg()'>Asliga qaytarish</button></div>`}
 function histHtml(){const H=lget('hist');return `<div class='card'><h2>Test tarixi</h2>${H.length?H.map(h=>`<p><b>${esc(new Date(h.d).toLocaleString('uz'))}</b> · ${+h.n||0} ta talaba · ${+h.q||0} savol<br><span class='mu'>${esc((h.top||[]).join(' · '))}</span><br><span class='mu'>Davomat: ${esc((h.att||[]).join(', '))}</span></p>`).join(''):"<p class='mu'>Hozircha bo‘sh.</p>"}</div><button class='s' onclick="step='land';home()">← Orqaga</button>`}
 const endBtn=()=>(S&&S.qs?'<button class="s" onclick="csvExport()">⬇ Natijalar (CSV)</button>':'');
-async function endS(){try{await upd({ended:true,endedAt:Date.now(),liveInk:null,laser:null})}catch(e){alertMsg('Xonani yakunlab bo‘lmadi: '+(e.message||'internet yoki ruxsatni tekshiring'));return false}if(S&&S.type==='class')try{await db.doc(`sessions/${code}/pages`).delete()}catch(e){}clearSess();return true}
+
 function ask(text,yes,fn){closeAsk();const d=document.createElement('div');d.id='ask';d.innerHTML=`<div class="box" role="alertdialog" aria-modal="true"><p>${text}</p><div class="two"><button class="s" onclick="closeAsk()">Bekor qilish</button><button class="d">${yes}</button></div></div>`;d.querySelector('.d').onclick=()=>{closeAsk();fn()};document.body.appendChild(d);d.querySelector('.s').focus()}
 function closeAsk(){const d=$('#ask');if(d)d.remove()}
-function askEnd(){ask('Xonani yakunlaysizmi? Barcha qatnashchilar uchun uzatish to‘xtaydi.','Ha, yakunlash',async()=>{if(await endS())goHome()})}
+
 function askBack(){ask('Orqaga qaytsangiz, bu xona yopiladi. Davom etasizmi?','Ha, qaytish',async()=>{const quiz=S&&S.type=='quiz';if(!await endS())return;goHome();if(quiz){mode='quiz';const x=lget('lib')[0];if(x&&!qtext)qtext=x.t;step=qtext?'host2':'choose'}else{mode='class';step='choose'}home()})}
 function askLeave(){if(role==='host'){ask('Xonadan chiqish barcha uchun darsni yakunlaydi. Davom etasizmi?','Ha, chiqish',async()=>{if(await endS())goHome()});return}(async()=>{try{await db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){}goHome()})()}
 function toolbar(){if(S&&S.type==='class'){const old=$('#tools');if(old)old.remove();return}let t=$('#tools');if(!t){t=document.createElement('div');t.id='tools';app.appendChild(t)}put(t,!S||S.ended?'':role=='host'?'<div class="two"><button class="s" onclick="askBack()">← Orqaga</button><button class="d" onclick="askEnd()">Yakunlash</button></div>':'<div class="two"><button class="s" onclick="askLeave()">Chiqish</button></div>')}
@@ -479,7 +504,15 @@ const IC={screen:svg('M3 4h18v12H3zM12 16v4M8 20h8'),bolt:svg('M13 2L4 14h7l-1 8
 const dropHtml=(id,inp,fn)=>`<label class="drop" id="${id}" for="${inp}" tabindex="0" onkeydown="if(event.key=='Enter')$('#${inp}').click()" ondragover="event.preventDefault();this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="${fn}">${svg('M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3')}<b>Faylni tashlang yoki tanlang</b></label>`;
 /* tillar: uz (asl), ru, en */
 let lang='uz';try{lang=localStorage.getItem('lang')||'uz'}catch(e){}
-const DICT=`Xonadan chiqish|Выйти из комнаты|Leave room
+const DICT=`Kuzatuvchilar|Участники|Viewers
+onlayn|онлайн|online
+oflayn|офлайн|offline
+Tushunarli|Понятно|Got it
+⏸ Pauza|⏸ Пауза|⏸ Pause
+▶ Davom ettirish|▶ Продолжить|▶ Resume
+Ustoz tanaffus qildi|Преподаватель сделал паузу|The teacher paused
+Taqdimot tez orada davom etadi|Презентация скоро продолжится|The presentation will resume soon
+Xonadan chiqish|Выйти из комнаты|Leave room
 To‘liq ekran|Полный экран|Fullscreen
 Fayl qo‘shish|Добавить файл|Add file
 Yuklanmoqda…|Загрузка…|Uploading…
@@ -708,7 +741,7 @@ function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}document
 document.documentElement.lang=lang;
 /* menyu */
 function openMenu(){closeMenu();const m=document.createElement('div');m.id='menu';
- m.innerHTML=`<div class="shade" onclick="closeMenu()"></div><nav aria-label="Menyu"><button class="s close" aria-label="Yopish" onclick="closeMenu()">✕</button>${langD()}${themeSeg()}${role?'':`<button class="item" onclick="goMenu('set')">Sozlamalar</button><button class="item" onclick="goMenu('hist')">Tarix</button><button class="item" onclick="goMenu('land')">Bosh sahifa</button>`}<button class="item" onclick="toggleSnd(this)"><span>${CFG.mute?'🔇':'🔊'}</span> Tovushlar</button></nav>`;
+ m.innerHTML=`<div class="shade" onclick="closeMenu()"></div><nav aria-label="Menyu"><button class="s close" aria-label="Yopish" onclick="closeMenu()">✕</button>${langD()}${role?'':`<button class="item" onclick="goMenu('set')">Sozlamalar</button><button class="item" onclick="goMenu('hist')">Tarix</button><button class="item" onclick="goMenu('land')">Bosh sahifa</button>`}<button class="item" onclick="toggleSnd(this)"><span>${CFG.mute?'🔇':'🔊'}</span> Tovushlar</button></nav>`;
  document.body.appendChild(m);$('#menu .close').focus()}
 function closeMenu(){const m=$('#menu');if(m)m.remove()}
 function goMenu(s){closeMenu();mode=null;step=s;home()}
@@ -726,12 +759,12 @@ async function initDb(){const cfg=window.FB_CONFIG||{};if(!cfg.apiKey||!cfg.data
  if(!auth.currentUser)await auth.signInAnonymously();
  authUser=auth.currentUser;me.id=authUser.uid;
  auth.onAuthStateChanged(u=>{authUser=u;if(u)me.id=u.uid;});
- const R=firebase.database(),split=p=>{const a=p.split('/').filter(Boolean),id=a.pop();return['c/'+a.join('/'),id]};
+ const R=firebase.database();try{R.ref('.info/serverTimeOffset').on('value',s=>{window.SRV_OFF=+s.val()||0})}catch(e){}const split=p=>{const a=p.split('/').filter(Boolean),id=a.pop();return['c/'+a.join('/'),id]};
  const dsnap=(id,v)=>({id,exists:v!==null&&v!==undefined,data:()=>v}),warn=()=>alertMsg('Ulanishda xatolik, qayta urinib ko‘ring.');
  const doc=p=>{const[c,id]=split(p),r=R.ref(c+'/'+id);return{
   get:async()=>dsnap(id,(await r.once('value')).val()),
   set:v=>r.set(v),
-  update:async v=>{const x=await r.transaction(cur=>cur&&typeof cur==='object'?Object.assign({},cur,v):cur);if(!x.committed||!x.snapshot.val())throw new Error('Yozish rad etildi yoki hujjat topilmadi')},
+  update:v=>r.update(v),
   delete:()=>r.remove(),
   onSnapshot:cb=>{const h=s=>cb(dsnap(id,s.val()));r.on('value',h,warn);return()=>r.off('value',h)}}};
  const collection=p=>{const r=R.ref('c/'+p.split('/').filter(Boolean).join('/')),snap=s=>{const o=s.val()||{};return{docs:Object.keys(o).sort().map(k=>dsnap(k,o[k]))}};return{
@@ -750,7 +783,7 @@ const RM=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}c
 const vib=p=>{try{if(!CFG.mute&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',CRS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',CROWN='<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18l1-11-5 4-5-8-5 8-5-4z"/></svg>';
 let lastShown=-1,lastPct=0,chipSeen=new Set(),reactsReady=false,rSeen={},reactsData=[],lastPollId='',sheetOpen=false,sheetTab='poll',trayOpen=false,qaSeenN=0,lastTickN=-1,qrCache=null,cuDone=new Set(),CP=[],craf=0,rLast=0;
-let th='';try{th=localStorage.getItem('theme')||''}catch(e){}if(th)document.documentElement.dataset.theme=th;
+document.documentElement.dataset.theme='light';
 {const f=document.createElement('div');f.id='fx';f.innerHTML='<i></i><i></i><i></i>';document.body.prepend(f)}
 /* konfetti */
 function confetti(n,o){if(RM())return;o=o||{};let c=$('#cfx');if(!c){c=document.createElement('canvas');c.id='cfx';document.body.appendChild(c)}
@@ -853,9 +886,45 @@ async function saveRename(){const el=$('#rn');if(!el)return;const n=(el.value||'
  try{await db.doc(`sessions/${code}/players/${me.id}`).update({name:nv})}catch(e){alertMsg('Saqlanmadi, qayta urinib ko‘ring.');return}
  me.name=nv;saveSess();saveName(n,avI);renaming=false;draw()}
 /* boshqaruv chiziqlari */
-const chrome=()=>`<div class="es-top"><button class="pill" onclick="event.stopPropagation();askLeave()"><span aria-hidden="true">←</span> <span>Xonadan chiqish</span></button></div><div class="es-bottom">${role=='host'?'<button class="pill ic hostnav" aria-label="Oldingi" onclick="go(-1)">‹</button>':''}<button class="pill" onclick="toggleImmersive(event)"><span class="le"><span aria-hidden="true">⛶</span> <span>To‘liq ekran</span></span><span class="lx">To‘liq ekrandan chiqish</span></button>${role=='host'?'<button class="pill ic hostnav" aria-label="Keyingi" onclick="go(1)">›</button>':''}</div>`;
+
 /* so'rov va savol paneli olib tashlandi */
 function closeSheet(){}function updateBadges(){}function drawQA(){}
+
+/* ===== EDU SMART V7 ===== */
+const tsNow=()=>{try{return firebase.database.ServerValue.TIMESTAMP||Date.now()}catch(e){return Date.now()}};
+const srvNow=()=>Date.now()+(window.SRV_OFF||0);
+const friendly=e=>{const m=String((e&&(e.code||e.message))||e||'');
+ if(/permission_denied/i.test(m))return 'Ruxsat yo‘q (permission_denied). Bu amalni faqat xonani ochgan ustoz, o‘sha Google hisobi bilan bajara oladi. Sahifani yangilab, ustoz sifatida qayta kiring va Firebase qoidalari (database.rules.json) joylanganini tekshiring.';
+ if(/network|offline|disconnect|timeout|failed to fetch/i.test(m))return 'Internet aloqasi yo‘q yoki uzilgan. Ulanishni tekshirib, qayta urining.';
+ return m||'Noma’lum xatolik';};
+const upd=async o=>{
+ if(role==='host'){const u=(window.firebase&&firebase.auth&&firebase.auth().currentUser)||null;
+  if(u&&u.isAnonymous===true)throw new Error('Siz Google hisobi bilan kirmagansiz. Chiqib, ustoz sifatida Google orqali qayta kiring.');
+  if(u&&u.uid&&S&&S.ownerUid&&S.ownerUid!==u.uid)throw new Error('Bu xonani boshqa Google hisob ochgan. Xonani ochgan hisob bilan kiring.')}
+ try{await db.doc('sessions/'+code).update(o)}catch(e){throw new Error(friendly(e))}};
+window.addEventListener('unhandledrejection',e=>{e.preventDefault();alertMsg(friendly(e.reason))});
+function info(t,m,kind){closeAsk();const d=document.createElement('div');d.id='ask';d.innerHTML=`<div class="box info ${kind||''}" role="alertdialog" aria-modal="true"><h3>${esc(t)}</h3><p>${esc(m)}</p><button class="ok">Tushunarli</button></div>`;d.querySelector('.ok').onclick=closeAsk;document.body.appendChild(d);d.querySelector('.ok').focus()}
+/* onlayn belgisi */
+const online=p=>!!(p&&p.on!==0&&p.t&&srvNow()-p.t<30000);
+const psig=()=>players.filter(online).length+'/'+players.length;
+let presT=0,presLast='';
+function beat(){if(role!=='stu'||!db||!code)return;db.doc(`sessions/${code}/players/${me.id}`).update({t:tsNow(),on:document.visibilityState==='visible'?1:0}).catch(()=>{})}
+function startPresence(){stopPresence();if(role==='stu'){beat();presT=setInterval(beat,10000)}else if(role==='host'){presT=setInterval(()=>{const g=psig();if(g!==presLast){presLast=g;draw()}updPeople()},4000)}}
+function stopPresence(){if(presT)clearInterval(presT);presT=0;presLast=''}
+document.addEventListener('visibilitychange',beat);window.addEventListener('pagehide',()=>{if(role==='stu'&&db&&code)try{db.doc(`sessions/${code}/players/${me.id}`).update({on:0})}catch(e){}});window.addEventListener('pageshow',beat);
+const roster=()=>{if(!players.length)return '<p class="mu">Hali hech kim qo‘shilmadi.</p>';
+ const L=players.filter(p=>p.name).slice().sort((a,b)=>(online(b)-online(a))||String(a.name).localeCompare(String(b.name)));
+ return '<div class="plist">'+L.map(p=>{const id=String(p.id).replace(/[^\w-]/g,''),on=online(p);return `<div class="prow ${on?'on':'off'}"><span class="pav">${avB(p.av,p.name)}<i class="pdot ${on?'on':'off'}"></i></span><span class="cn">${esc(p.name)}</span><span class="pst">${on?'onlayn':'oflayn'}</span><button class="x${kickArm==id?' arm':''}" aria-label="Xonadan chiqarish" onclick="kick('${id}')">${kickArm==id?'Chiqarilsin?':'✕'}</button></div>`}).join('')+'</div>'};
+function showPeople(){let d=$('#esPeople');if(d)d.remove();d=document.createElement('div');d.id='esPeople';d.className='es-code-modal';d.addEventListener('click',e=>{if(e.target===d)d.remove()});document.body.appendChild(d);updPeople(1)}
+function updPeople(f){const d=$('#esPeople');if(!d)return;const on=players.filter(online).length,h=`<div class="es-code-card people"><h2>Kuzatuvchilar</h2><p class="pcount"><i class="pdot on"></i><b>${on}</b> onlayn <span class="mu">· jami ${players.length}</span></p>${roster()}<button class="s" onclick="$('#esPeople').remove()">Yopish</button></div>`;if(f||d._h!==h){d._h=h;d.innerHTML=h}}
+/* pauza */
+async function togglePause(){if(role!=='host')return;const n=!S.paused;presenterMenuOpen=false;try{await upd({paused:n});alertMsg(n?'⏸ Taqdimot pauzada':'▶ Taqdimot davom etmoqda',1)}catch(e){info('Bajarilmadi',e.message,'err')}}
+async function endS(){try{await upd({ended:true,endedAt:Date.now(),paused:false,liveInk:null,laser:null})}catch(e){info('Xonani yakunlab bo‘lmadi',e.message,'err');return false}try{await db.doc(`sessions/${code}/pages`).delete()}catch(x){}clearSess();return true}
+function askEnd(){ask('Xonani yakunlaysizmi? Barcha qatnashchilar uchun uzatish to‘xtaydi.','Ha, yakunlash',async()=>{alertMsg('Xona yakunlanmoqda…',1);if(await endS()){goHome();alertMsg('✓ Xona yakunlandi. Talabalarga ham bildirildi.',1)}})}
+async function kick(id){if(kickArm!=id){kickArm=id;draw();updPeople(1);setTimeout(()=>{if(kickArm==id){kickArm='';draw();updPeople(1)}},3000);return}
+ kickArm='';const nm=(players.find(p=>String(p.id).replace(/[^\w-]/g,'')==id)||{}).name||'Ishtirokchi';
+ try{await upd({kicked:[...(S.kicked||[]),id]});await db.doc(`sessions/${code}/players/${id}`).delete();alertMsg('✓ '+nm+' xonadan chiqarildi.',1)}catch(e){info('Chiqarib bo‘lmadi',e.message,'err')}updPeople(1)}
+const chrome=()=>`<div class="es-top"><button class="pill" onclick="event.stopPropagation();askLeave()"><span aria-hidden="true">←</span> <span>Xonadan chiqish</span></button></div><div class="es-bottom">${role=='host'?'<button class="pill ic hostnav" aria-label="Oldingi" onclick="go(-1)">‹</button>':''}${role=='host'?`<button class="pill" onclick="togglePause()">${S.paused?'▶ Davom ettirish':'⏸ Pauza'}</button>`:''}<button class="pill" onclick="toggleImmersive(event)"><span class="le"><span aria-hidden="true">⛶</span> <span>To‘liq ekran</span></span><span class="lx">To‘liq ekrandan chiqish</span></button>${role=='host'?'<button class="pill ic hostnav" aria-label="Keyingi" onclick="go(1)">›</button>':''}</div>`;
 
 home();intro();
 (async()=>{try{db=await initDb()}catch(e){console.error(e);db=null}dl=webDownload;
@@ -865,9 +934,9 @@ home();intro();
    clearSess()}}catch(e){}if(!db){const m=$('#msg');if(m)m.textContent='Baza ulanmagan. config.js faylini tekshiring.'}
  if(location.hash.length>1){const c=location.hash.slice(1).replace(/\D/g,'');if(db&&c.length==6){try{const d=await db.doc('sessions/'+c).get();if(d.exists&&!d.data().ended){pinOk=c;pinType=d.data().type;step='name';home();return}}catch(e){}}step='pin';home()}})();
 
-const alertMsg=(t,ok)=>{let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.className=ok?'ok':'';e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.remove(),3500)};
+const alertMsg=(t,ok)=>{let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.className=ok?'ok':'';e.textContent=t;clearTimeout(e._t);e._t=setTimeout(()=>e.remove(),ok?3200:7000)};
 function seenTime(q,start){const k='seen'+code+'_'+q+'_'+start;try{const v=+localStorage.getItem(k);if(v)return v;localStorage.setItem(k,Date.now())}catch(e){}return Date.now()}
-function goHome(){setImm(false);autoJ='';document.body.classList.remove('student-presentation','teacher-presentation','presenter-mode');['.es-room-code','.es-menu-trigger','#esCodeModal','#confBadge','#sheet','.fl','#cfx'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.remove()));unsubs.forEach(f=>f());unsubs=[];clearInterval(tick);if(idleTimer)clearInterval(idleTimer);S=null;code='';role='';mode=null;step='land';loc=null;activeInk=null;presenterMenuOpen=false;classDomKey='';document.body.classList.remove('ink-active');clearSess();home()}
+function goHome(){setImm(false);autoJ='';stopPresence();{const pp=$('#esPeople');if(pp)pp.remove()}document.body.classList.remove('student-presentation','teacher-presentation','presenter-mode');['.es-room-code','.es-menu-trigger','#esCodeModal','#confBadge','#sheet','.fl','#cfx'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.remove()));unsubs.forEach(f=>f());unsubs=[];clearInterval(tick);if(idleTimer)clearInterval(idleTimer);S=null;code='';role='';mode=null;step='land';loc=null;activeInk=null;presenterMenuOpen=false;classDomKey='';document.body.classList.remove('ink-active');clearSess();home()}
 /* nishonlar */
 function badges(id){if(!S||!S.qs)return[];const L=S.phase=='lobby'||S.phase=='q'?S.q:S.q+1,by={};answers.forEach(a=>{(by[a.q]=by[a.q]||[]).push(a)});
  let st=0,max=0,ok=0,fast=false,first=false;
@@ -1037,13 +1106,13 @@ async function joinS(){
  code=c;role='stu';let nv=n;
  try{const ps=(await db.collection(`sessions/${c}/players`).get()).docs.map(d=>d.data());for(let k=2;k<60&&ps.some(p=>p.id!=me.id&&(p.name||'').toLowerCase()==nv.toLowerCase());k++)nv=n+' '+k}catch(e){}
  me.name=nv;saveSess();const av=avI>=0?avI:Math.floor(Math.random()*PAL.length);
- try{await db.doc(`sessions/${c}/players/${me.id}`).set({id:me.id,name:nv,av})}catch(e){$('#msg').textContent='Qo‘shilib bo‘lmadi. Internetni tekshiring.';return}saveName(n,av);avI=av;sub();
+ try{await db.doc(`sessions/${c}/players/${me.id}`).set({id:me.id,name:nv,av,on:1,t:tsNow()})}catch(e){$('#msg').textContent='Qo‘shilib bo‘lmadi. Internetni tekshiring.';return}saveName(n,av);avI=av;sub();
  app.innerHTML=`${H1}<div id="view"></div><div id="qa"></div>`;
 }
 function sub(){
  unsubs.forEach(f=>f());unsubs=[];
  S=null;players=[];answers=[];asks=[];votes=[];pvotes=[];pages=[];pgSubs={};pending={};seenQ=-1;revealed=-1;adv=-1;loc=null;lastK='';detail=false;lastShown=-1;lastPct=0;chipSeen=new Set();reactsReady=false;rSeen={};reactsData=[];lastPollId='';closeSheet();trayOpen=false;qaSeenN=0;lastTickN=-1;qrCache=null;
- unsubs.push(db.doc('sessions/'+code).onSnapshot(s=>{S=s.data();if(role=='stu'&&S&&(S.kicked||[]).includes(me.id)){try{db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){}goHome();alertMsg('Ustoz sizni xonadan chiqardi.');return}if(role==='stu'&&S&&!S.free)loc=null;draw();pagePrefetch()}));
+ unsubs.push(db.doc('sessions/'+code).onSnapshot(s=>{S=s.data();if(role=='stu'&&S&&(S.kicked||[]).includes(me.id)){try{db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){}goHome();info('Siz xonadan chiqarildingiz','Ustoz sizni bu xonadan chiqardi.');return}if(role==='stu'&&S&&!S.free)loc=null;draw();pagePrefetch()}));
  unsubs.push(db.collection(`sessions/${code}/players`).onSnapshot(s=>{players=s.docs.map(d=>d.data());const e=$('#pc');if(e)e.textContent=players.length;draw()}));
  unsubs.push(db.collection(`sessions/${code}/answers`).onSnapshot(s=>{answers=[];s.docs.forEach(d=>{const x=d.data();Object.keys(x).forEach(k=>{const m=/^q(\d+)$/.test(k)&&x[k];if(m)answers.push({p:d.id,q:+k.slice(1),c:m.c,ms:Math.max(0,+m.ms||0)})})});draw()}));
 
@@ -1051,17 +1120,17 @@ function sub(){
 
 
  unsubs.push(db.collection(`sessions/${code}/reacts`).onSnapshot(s=>onReacts(s.docs.map(d=>Object.assign({id:d.id},d.data())))));
- clearInterval(tick);tick=setInterval(clock,300);if(idleTimer)clearInterval(idleTimer);idleSince=Date.now();if(role==='host'){if(!window._idleB){window._idleB=1;const mark=()=>{idleSince=Date.now();idleWarned=false};['pointerdown','keydown','touchstart','mousemove'].forEach(ev=>document.addEventListener(ev,mark,{passive:true}))}idleTimer=setInterval(async()=>{if(!S||S.ended||role!=='host')return;const mins=(Date.now()-idleSince)/60000;if(mins>=25&&!idleWarned){idleWarned=true;alertMsg('Xonada 5 daqiqa faollik bo‘lmasa, xona avtomatik yopiladi. Davom ettirish uchun ekranga teging.')}if(mins>=30){if(await endS()){alertMsg('30 daqiqa faollik bo‘lmagani uchun xona avtomatik yopildi.');goHome()}}},15000)}
+ clearInterval(tick);tick=setInterval(clock,300);startPresence();
 }
-const roster=()=>players.length?'<div class="roster">'+players.map(p=>{const id=String(p.id).replace(/[^\w-]/g,'');return`<span class="chip${chipFresh(id)}">${avB(p.av,p.name)}<span class="cn">${esc(p.name)}</span><button class="x${kickArm==id?' arm':''}" aria-label="Xonadan chiqarish" onclick="kick('${id}')">${kickArm==id?'Chiqarilsin?':'✕'}</button></span>`}).join('')+'</div>':'<p class="mu">Hali hech kim qo‘shilmadi.</p>';
-async function kick(id){if(kickArm!=id){kickArm=id;draw();setTimeout(()=>{if(kickArm==id){kickArm='';draw()}},3000);return}
- kickArm='';try{await upd({kicked:[...(S.kicked||[]),id]});await db.doc(`sessions/${code}/players/${id}`).delete();alertMsg('Ishtirokchi xonadan chiqarildi.',1)}catch(e){alertMsg('Chiqarib bo‘lmadi: '+(e.message||'ruxsatni tekshiring'))}}
+
+
+
 function top_(){
  app.innerHTML=`${H1}<div id="view"></div><div id="qa"></div>`;
  const badge=document.createElement('div');badge.className='es-room-code';badge.innerHTML=`<span>XONA</span><b>${esc(code)}</b><button onclick="showRoomCode()">QR / Kod</button>`;document.body.appendChild(badge);
  const trigger=document.createElement('button');trigger.className='es-menu-trigger';trigger.id='esMenuTrigger';trigger.setAttribute('aria-label','Taqdimot menyusi');trigger.textContent='☰';trigger.onclick=togglePresenterMenu;document.body.appendChild(trigger);
 }
-const upd=o=>db.doc('sessions/'+code).update(o);
+
 document.addEventListener('keydown',e=>{
  if(!S||S.ended||S.type!='class'||/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;
  const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(!d)return;e.preventDefault();
@@ -1086,12 +1155,12 @@ function clock(){
  const r=remaining(),e=$('#tm2');if(e){const n=Math.ceil(r);e.textContent=n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):n;e.parentElement.classList.toggle('low',n<=5);$('#bar').style.width=(100*r/S.t)+'%';$('#bar').style.background=r/S.t>.5?'#22c55e':r/S.t>.2?'#f59e0b':'#ef4444';if(n!==lastTickN){lastTickN=n;if(n<=5&&n>0)beep(880,.05,'triangle')}}
  if(role=='host'&&revealed!=S.q&&(r<=0||(players.length&&players.every(p=>answers.some(a=>a.q==S.q&&a.p==p.id)))))reveal();
 }
-function draw(){
+function draw(){updPeople();
  const el=$('#view');if(!el||!S)return;
  const jn=$('#join');if(jn)jn.hidden=S.ended||(S.type=='quiz'&&S.phase!='lobby');
  if(S.type==='class'){
   const i=(role==='stu'&&S.free&&loc!=null)?loc:S.slide;
-  const key=JSON.stringify([role,S.ended,S.slide,S.free,loc,S.slides&&S.slides.length,S.slides&&S.slides[i],S.pdf,pages[i]||'',presenterMenuOpen,inkTool,participantsOpen,players,lang,trayOpen,addBusy]);
+  const key=JSON.stringify([role,S.ended,S.slide,S.free,loc,S.slides&&S.slides.length,S.slides&&S.slides[i],S.pdf,pages[i]||'',presenterMenuOpen,inkTool,participantsOpen,role=='host'?psig():0,players.length,lang,!!S.paused,addBusy]);
   if(el._classKey!==key){const v={h:null};render(v);if(v.h!=null){el.innerHTML=v.h;el._classKey=key;slideFx(el,i)}classDomKey=key}
   toolbar();setupInkCanvas();drawInkCanvas();setupSlideSwipe();setupZoom();applyZoom();clock();return;
  }
@@ -1099,7 +1168,7 @@ function draw(){
  const v={h:null};render(v);if(v.h!=null&&el._h!==v.h){el._h=v.h;el.innerHTML=v.h;lobbyFx();fx(el)}toolbar();clock();
 }
 function render(v){
- if(S.ended){if(immersive)setImm(false);clearSess();v.h='<div class="card"><h2>Dars yakunlandi </h2>'+(S.qs?lbHtml(10)+(role=='host'?'<button onclick="csvExport()">⬇ Natijalar (CSV)</button>':badgeHtml(me.id)):'')+'<button class="s" onclick="goHome()">Bosh sahifa</button></div>';return}
+ if(S.ended){if(immersive)setImm(false);clearSess();v.h='<div class="card"><h2>'+(role=='host'?'Dars yakunlandi':'Ustoz xonani yakunladi')+'</h2>'+(S.qs?lbHtml(10)+(role=='host'?'<button onclick="csvExport()">⬇ Natijalar (CSV)</button>':badgeHtml(me.id)):'')+'<button class="s" onclick="goHome()">Bosh sahifa</button></div>';return}
  if(S.type=='class')return role=='host'?drawClassHost(v):drawClassStu(v);
  if(S.phase=='q'&&role=='stu'&&seenQ!=S.q){seenQ=S.q;seenAt=seenTime(S.q,S.start)}
  if(S.qs){const k=S.phase+S.q;if(k!=lastK){lastK=k;
@@ -1109,12 +1178,12 @@ function render(v){
    if(role=='host'&&histDone!=code){histDone=code;lset('hist',[{d:Date.now(),n:players.length,q:S.qs.length,top:lbData().slice(0,3).map(p=>p.n+' '+p.s),att:players.map(p=>p.name)}].concat(lget('hist')).slice(0,30))}}}}
  role=='host'?drawQuizHost(v):drawQuizStu(v);
 }
-const slideHtml=i=>{const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||''),full=S.pdf||s.p;let body='';if(full){body=`<img alt="Slayd ${i+1}" draggable="false" src="${IMGRE.test(u)?u:''}">`}else{body=`<div class="card slide"><h2>${esc(s.t)}</h2><div>${esc(s.b)}</div>${IMGRE.test(u)?`<img alt="" draggable="false" src="${u}">`:''}<p class="mu">${i+1} / ${S.slides.length}</p></div>`}const pct=(i+1)/S.slides.length*100,from=lastPct;lastPct=pct;return `<div class="presentation-stage" id="presentationStage"><div class="sprog"><i style="width:${pct}%;--from:${from}%"></i></div><div class="zoomer" id="zoomer"><div class="slide-content">${body}</div><canvas class="ink-layer" id="inkCanvas" aria-label="Slayd belgilari"></canvas><div id="laserDot" class="laser-dot" hidden></div></div></div>`};
+const slideHtml=i=>{const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||''),full=S.pdf||s.p;let body='';if(full){body=`<img alt="Slayd ${i+1}" draggable="false" src="${IMGRE.test(u)?u:''}">`}else{body=`<div class="card slide"><h2>${esc(s.t)}</h2><div>${esc(s.b)}</div>${IMGRE.test(u)?`<img alt="" draggable="false" src="${u}">`:''}<p class="mu">${i+1} / ${S.slides.length}</p></div>`}const pct=(i+1)/S.slides.length*100,from=lastPct;lastPct=pct;return `<div class="presentation-stage" id="presentationStage"><div class="sprog"><i style="width:${pct}%;--from:${from}%"></i></div><div class="zoomer" id="zoomer"><div class="slide-content">${body}</div></div></div>`};
 function thumbHtml(i){const s=S.slides[i]||{t:'',b:''},u=String(pages[i]||''),full=S.pdf||s.p;return `<button class="slide-thumb ${i===S.slide?'active':''}" onclick="setSlide(${i})"><span class="thumb-no"><b>${i+1}-slayd</b><span>${i===S.slide?'● Jonli':''}</span></span><div class="thumb-preview">${full&&IMGRE.test(u)?`<img src="${u}" draggable="false">`:full?'<span class="mu">…</span>':`<b>${esc(s.t||'Slayd')}</b><br>${esc((s.b||'').slice(0,180))}`}</div></button>`}
 function setSlide(i){if(role!=='host')return;const n=Math.max(0,Math.min(S.slides.length-1,+i||0));upd({slide:n,laser:null,liveInk:null})}
 function go(d){setSlide(S.slide+d)}
-function drawClassHost(v){document.body.classList.remove('student-presentation');document.body.classList.add('teacher-presentation');document.body.classList.add('presenter-mode');const thumbs=S.slides.map((_,i)=>thumbHtml(i)).join('')+`<button class="slide-thumb add" onclick="pickMore()" ${addBusy?'disabled':''}><span class="plus">${addBusy?'…':'＋'}</span><span>${addBusy?'Yuklanmoqda…':'Fayl qo‘shish'}</span></button>`;v.h=`<div class="presenter-layout"><aside class="slide-navigator" aria-label="Slaydlar">${thumbs}</aside><section class="presenter-main">${slideHtml(S.slide)}<p class="mu">${S.slide+1} / ${S.slides.length} · Talabalarga uzatilmoqda</p></section></div>${chrome()}<div id="presenterMenu" class="presenter-menu ${presenterMenuOpen?'open':''}" onclick="event.stopPropagation()"><p class="menu-title">${pt('menu')} <button class="s" onclick="togglePresenterMenu()">✕</button></p><div class="es-menu-section"><h3>${pt('main')}</h3><div class="es-menu-grid"><button class="s" onclick="go(-1)">← ${pt('prev')}</button><button onclick="go(1)">${pt('next')} →</button><button class="s" onclick="toggleFreeBrowse()">${S.free?pt('freeOn'):pt('freeOff')}</button><button class="s" onclick="togglePresenterMenu();toggleImmersive()">⛶ ${pt('full')}</button><button class="s" onclick="pickMore()">＋ Fayl qo‘shish</button></div></div><div class="es-menu-section"><h3>${pt('draw')}</h3><div class="es-menu-grid"><button class="${inkTool==='pen'?'tool-active':''}" onclick="setInkTool('pen')">✏️ ${pt('pen')}</button><button class="${inkTool==='highlighter'?'tool-active':''}" onclick="setInkTool('highlighter')">🖍 ${pt('marker')}</button><button class="${inkTool==='laser'?'tool-active':''}" onclick="setInkTool('laser')">🔴 ${pt('laser')}</button><button class="${inkTool==='eraser'?'tool-active':''}" onclick="setInkTool('eraser')">⌫ ${pt('eraser')}</button><button class="s" onclick="undoInk()">↶ ${pt('undo')}</button><button class="s" onclick="redoInk()">↪ ${pt('redo')}</button><button class="s" onclick="clearInk()">${pt('clear')}</button><button class="s" onclick="setInkTool('none')">${pt('closeDraw')}</button></div><div class="es-tool-row"><label>Rang</label><input type="color" value="${inkColor}" onchange="setInkColor(this.value)"><label>Qalinlik</label><input type="range" min="2" max="18" value="${Math.round(inkWidth*1000)}" oninput="setInkWidth(this.value)"><span id="inkWidthLabel">${Math.round(inkWidth*1000)}</span></div></div><div class="es-menu-section"><h3>Ko‘rinish</h3>${langD()}${themeSeg()}</div><div class="es-menu-section"><h3>${pt('room')}</h3><div class="es-menu-grid"><button class="s" onclick="showRoomCode()">▦ ${pt('qr')}</button><button class="s" onclick="toggleParticipants()">👥 ${pt('viewers')} (${players.length})</button><button class="s" onclick="askLeave()">${pt('leave')}</button></div><div id="esParticipants" class="es-participants" ${participantsOpen?'':'hidden'}>${roster()}</div></div><div class="es-menu-section"><button class="danger" style="width:100%" onclick="askEnd()">■ ${pt('end')}</button></div></div>`}
-function drawClassStu(v){document.body.classList.remove('teacher-presentation');document.body.classList.add('student-presentation');document.body.classList.add('presenter-mode');const cur=(S.free&&loc!=null)?loc:S.slide;v.h=slideHtml(cur)+chrome()+`<div class="es-dock">${langD(1)}<button aria-label="Reaksiya" onclick="trayOpen=!trayOpen;draw()">😀</button><div class="rtray ${trayOpen?'open':''}">${REACT.map(e=>`<button onclick="sendReact('${e}')">${e}</button>`).join('')}</div></div>`+(S.free?`<div class="es-nav-student"><button onclick="sw(${cur-1})" ${cur<=0?'disabled':''}>←</button><span class="es-follow">${cur+1} / ${S.slides.length} · Mustaqil ko‘rish</span><button onclick="sw(${cur+1})" ${cur>=S.slides.length-1?'disabled':''}>→</button><button onclick="loc=null;draw()">${pt('follow')}</button></div>`:'');}
+function drawClassHost(v){document.body.classList.remove('student-presentation');document.body.classList.add('teacher-presentation');document.body.classList.add('presenter-mode');const thumbs=S.slides.map((_,i)=>thumbHtml(i)).join('')+`<button class="slide-thumb add" onclick="pickMore()" ${addBusy?'disabled':''}><span class="plus">${addBusy?'…':'＋'}</span><span>${addBusy?'Yuklanmoqda…':'Fayl qo‘shish'}</span></button>`;const on=players.filter(online).length;v.h=`<div class="presenter-layout"><aside class="slide-navigator" aria-label="Slaydlar">${thumbs}</aside><section class="presenter-main">${slideHtml(S.slide)}${S.paused?'<div class="pausebar">⏸ Taqdimot pauzada. Talabalar kutmoqda</div>':''}<p class="mu">${S.slide+1} / ${S.slides.length} · Talabalarga uzatilmoqda</p></section></div>${chrome()}<div id="presenterMenu" class="presenter-menu ${presenterMenuOpen?'open':''}" onclick="event.stopPropagation()"><p class="menu-title">${pt('menu')} <button class="s" onclick="togglePresenterMenu()">✕</button></p><div class="roomhead"><span>XONA</span><b>${esc(code)}</b><button class="s" onclick="showRoomCode()">▦ QR</button></div><div class="es-menu-section"><div class="es-menu-grid"><button class="s" onclick="go(-1)">← ${pt('prev')}</button><button onclick="go(1)">${pt('next')} →</button><button class="${S.paused?'tool-active':'s'}" onclick="togglePause()">${S.paused?'▶ Davom ettirish':'⏸ Pauza'}</button><button class="s" onclick="pickMore()">＋ Fayl qo‘shish</button><button class="s" onclick="togglePresenterMenu();toggleImmersive()">⛶ ${pt('full')}</button><button class="s" onclick="toggleFreeBrowse()">${S.free?pt('freeOn'):pt('freeOff')}</button></div></div><div class="es-menu-section"><button class="people-btn" onclick="showPeople()"><span><i class="pdot on"></i> Kuzatuvchilar</span><b>${on} / ${players.length}</b></button></div><div class="es-menu-section">${langD()}</div><div class="es-menu-section"><div class="es-menu-grid"><button class="s" onclick="askLeave()">${pt('leave')}</button><button class="danger" onclick="askEnd()">■ ${pt('end')}</button></div></div></div>`}
+function drawClassStu(v){document.body.classList.remove('teacher-presentation');document.body.classList.add('student-presentation');document.body.classList.add('presenter-mode');const cur=(S.free&&loc!=null)?loc:S.slide;v.h=slideHtml(cur)+chrome()+(S.paused?'<div class="pausev"><div><b>⏸</b><h2>Ustoz tanaffus qildi</h2><p>Taqdimot tez orada davom etadi</p></div></div>':'')+(S.free&&!S.paused?`<div class="es-nav-student"><button onclick="sw(${cur-1})" ${cur<=0?'disabled':''}>←</button><span class="es-follow">${cur+1} / ${S.slides.length} · Mustaqil ko‘rish</span><button onclick="sw(${cur+1})" ${cur>=S.slides.length-1?'disabled':''}>→</button><button onclick="loc=null;draw()">${pt('follow')}</button></div>`:'');}
 let participantsOpen=false,idleWarned=false;
 const ES_LANG={uz:{menu:'Taqdimot boshqaruvi',main:'ASOSIY BOSHQARUV',prev:'Oldingi slayd',next:'Keyingi slayd',freeOn:'✓ Mustaqil varaqlash: yoqilgan',freeOff:'Mustaqil varaqlash: o‘chiq',full:'To‘liq ekran',exitFull:'To‘liq ekrandan chiqish',draw:'ERKIN CHIZISH',pen:'Qalam',marker:'Marker',laser:'Laser',eraser:'O‘chirgich',undo:'Ortga qaytarish',redo:'Qayta tiklash',clear:'Hammasini tozalash',closeDraw:'Chizishni yopish',help:'Qalam yoki marker tanlang, so‘ng slayd ustida barmoq yoki sichqoncha bilan chizing. Chizmalar har bir slaydda saqlanadi.',room:'O‘QUV XONASI',qr:'Xona kodi va QR',viewers:'Kuzatuvchilar',language:'Til',interact:'INTERAKTIV',poll:'So‘rov',qa:'Savol va fikrlar',leave:'Xonadan chiqish',end:'Darsni yakunlash',studentExit:'Xonadan chiqish',follow:'Ustozga qaytish'},ru:{menu:'Управление презентацией',main:'ОСНОВНОЕ УПРАВЛЕНИЕ',prev:'Предыдущий слайд',next:'Следующий слайд',freeOn:'✓ Самостоятельный просмотр: вкл.',freeOff:'Самостоятельный просмотр: выкл.',full:'Полный экран',exitFull:'Выйти из полного экрана',draw:'РИСОВАНИЕ',pen:'Ручка',marker:'Маркер',laser:'Лазер',eraser:'Ластик',undo:'Отменить',redo:'Повторить',clear:'Очистить всё',closeDraw:'Завершить рисование',help:'Выберите инструмент и рисуйте прямо на слайде. Рисунки сохраняются отдельно для каждого слайда.',room:'АУДИТОРИЯ',qr:'Код комнаты и QR',viewers:'Участники',language:'Язык',interact:'ИНТЕРАКТИВ',poll:'Опрос',qa:'Вопросы и мнения',leave:'Выйти из комнаты',end:'Завершить занятие',studentExit:'Выйти из комнаты',follow:'Вернуться к преподавателю'},en:{menu:'Presentation controls',main:'MAIN CONTROLS',prev:'Previous slide',next:'Next slide',freeOn:'✓ Independent browsing: on',freeOff:'Independent browsing: off',full:'Fullscreen',exitFull:'Exit fullscreen',draw:'FREE DRAWING',pen:'Pen',marker:'Highlighter',laser:'Laser',eraser:'Eraser',undo:'Undo',redo:'Redo',clear:'Clear all',closeDraw:'Close drawing',help:'Choose a pen or highlighter, then draw on the slide. Drawings are saved separately for each slide.',room:'CLASSROOM',qr:'Room code & QR',viewers:'Participants',language:'Language',interact:'INTERACTIVE',poll:'Poll',qa:'Questions & comments',leave:'Leave room',end:'End class',studentExit:'Leave room',follow:'Return to teacher'}};
 function pt(k){return (ES_LANG[lang]||ES_LANG.uz)[k]||ES_LANG.uz[k]||k}

@@ -16,22 +16,6 @@
               ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
             }
           },
-          "asks": {
-            "$askId": {
-              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)",
-              ".validate": "!newData.exists() || (newData.child('t').isString() && newData.child('t').val().length <= 200)"
-            }
-          },
-          "votes": {
-            "$voteId": {
-              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
-            }
-          },
-          "polls": {
-            "$pollId": {
-              ".write": "auth != null && (newData.child('p').val() == auth.uid || data.child('p').val() == auth.uid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)"
-            }
-          },
           "reacts": {
             "$playerUid": {
               ".write": "auth != null && (auth.uid == $playerUid || root.child('c/sessions').child($sessionId).child('ownerUid').val() == auth.uid)",

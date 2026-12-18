@@ -82,3 +82,9 @@
 - Quiz: "Chiqish" tugmasi menyuga ko‘chirildi, tasdiq so‘raydi.
 - O‘qituvchi: pastki Pauza/To‘liq ekran olib tashlandi (menyuda), kod chip yo‘q, signal menyu yonida.
 - Menyu tugmasi markazlandi, yangi ko‘k-binafsha ranglar.
+
+## V10 (final)
+- Menyu: "Darsni yakunlash" qoldi, "Xonadan chiqish" va til olib tashlandi; Mustaqil varaqlash To‘liq ekran tagida; Kuzatuvchilar pastda.
+- Tugmalar bosilganda oqarib ketmaydi; Oldingi/Keyingi bir xil.
+- To‘liq ekranda ustoz: tepada signal + batareya, pastda ‹ ⬜chiqish ›.
+- Menyu rangi ko‘k-firuza.

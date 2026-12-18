@@ -77,3 +77,8 @@
 - Tarix (menyu): qachon qaysi xonaga kirilgani, testdagi o'rin va ball (shu qurilmada saqlanadi).
 - Telefon, kompyuter va katta ekranlarga moslashuv yaxshilandi; zoom paytida 1× tugmasi bor.
 - Firebase qoidalarini o'zgartirish shart emas.
+
+## V9
+- Quiz: "Chiqish" tugmasi menyuga ko‘chirildi, tasdiq so‘raydi.
+- O‘qituvchi: pastki Pauza/To‘liq ekran olib tashlandi (menyuda), kod chip yo‘q, signal menyu yonida.
+- Menyu tugmasi markazlandi, yangi ko‘k-binafsha ranglar.

@@ -486,6 +486,19 @@ body.teacher-presentation:not(.immersive) .presenter-layout{padding-bottom:84px}
 .presentation-stage{touch-action:pan-y}.presentation-stage.zoomed{touch-action:none}
 .pill{white-space:nowrap}@media(max-width:700px){.slide-navigator{max-height:196px!important}.es-top .pill{padding:8px 12px;font-size:13px}.nb em{display:none}}
 
+
+/* V9 */
+.es-menu-trigger{display:grid!important;place-items:center;padding:0!important;font-size:0!important;background:linear-gradient(135deg,#2563eb,#7c3aed)!important;border:1px solid rgba(255,255,255,.45)!important;box-shadow:0 8px 24px rgba(79,70,229,.45)!important}
+.es-menu-trigger .bars{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center}.es-menu-trigger .bars i{display:block;width:22px;height:3px;border-radius:2px;background:#fff}
+.presenter-menu{background:linear-gradient(165deg,#1e3a8a,#3b2a8c)!important;border:1px solid rgba(255,255,255,.3)!important}
+.presenter-menu .roomhead,.presenter-menu .people-btn,.presenter-menu .lang-d,.presenter-menu .lang-opts button{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff}
+.presenter-menu button.s{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.presenter-menu .lang-opts button.on{background:#2563eb!important}
+body.teacher-presentation:not(.immersive) .es-bottom{display:none!important}
+body.teacher-presentation:not(.immersive) .presenter-layout{padding-bottom:12px}
+body.teacher-presentation:not(.immersive) .es-top{left:auto!important;right:calc(max(12px,env(safe-area-inset-right)) + 58px)!important;top:max(10px,env(safe-area-inset-top))!important;height:48px}
+body.teacher-presentation:not(.immersive) .es-top .code{display:none}
+
 </style><meta name="theme-color" content="#0b2545"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2545'/%3E%3Cpath d='M36 8L16 36h14l-2 20 20-28H34z' fill='%23ffd25a'/%3E%3C/svg%3E"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><button id="burger" aria-label="Menyu" onclick="openMenu()"><span></span><span></span><span></span></button><main id="app"></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -527,8 +540,8 @@ function ask(text,yes,fn){closeAsk();const d=document.createElement('div');d.id=
 function closeAsk(){const d=$('#ask');if(d)d.remove()}
 
 function askBack(){ask('Orqaga qaytsangiz, bu xona yopiladi. Davom etasizmi?','Ha, qaytish',async()=>{const quiz=S&&S.type=='quiz';if(!await endS())return;goHome();if(quiz){mode='quiz';const x=lget('lib')[0];if(x&&!qtext)qtext=x.t;step=qtext?'host2':'choose'}else{mode='class';step='choose'}home()})}
-function askLeave(){if(role==='host'){ask('Xonadan chiqish barcha uchun darsni yakunlaydi. Davom etasizmi?','Ha, chiqish',async()=>{if(await endS())goHome()});return}(async()=>{try{await db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){}goHome()})()}
-function toolbar(){if(S&&S.type==='class'){const old=$('#tools');if(old)old.remove();return}let t=$('#tools');if(!t){t=document.createElement('div');t.id='tools';app.appendChild(t)}put(t,!S||S.ended?'':role=='host'?'<div class="two"><button class="s" onclick="askBack()">← Orqaga</button><button class="d" onclick="askEnd()">Yakunlash</button></div>':'<div class="two"><button class="s" onclick="askLeave()">Chiqish</button></div>')}
+function askLeave(){if(role==='host'){ask('Xonadan chiqish barcha uchun darsni yakunlaydi. Davom etasizmi?','Ha, chiqish',async()=>{if(await endS())goHome()});return}const lv=async()=>{try{await db.doc(`sessions/${code}/players/${me.id}`).delete()}catch(e){}goHome()};if(S&&S.type=='quiz'&&!S.ended)ask('Testdan chiqmoqchimisiz? Natijangiz o‘chib ketadi.','Ha, chiqish',lv);else lv()}
+function toolbar(){if(S&&S.type==='class'){const old=$('#tools');if(old)old.remove();return}let t=$('#tools');if(!t){t=document.createElement('div');t.id='tools';app.appendChild(t)}put(t,!S||S.ended?'':role=='host'?'<div class="two"><button class="s" onclick="askBack()">← Orqaga</button><button class="d" onclick="askEnd()">Yakunlash</button></div>':'')}
 const qHead=run=>`<div class="qhead"><span>Savol ${S.q+1}/${S.qs.length}</span>${run?'<span class="clock">⏱ <b id="tm2"></b></span>':''}</div>${run?'<div class="bar"><i id="bar"></i></div>':''}`;
 function medal(mine,q){if(!mine||mine.c!==q.c)return'';const r=answers.filter(a=>a.q==S.q&&a.c===q.c&&players.some(p=>p.id==a.p)).sort((a,b)=>a.ms-b.ms).findIndex(a=>a.p==me.id);return r>=0&&r<3?'<p class="medal">'+['🥇 Eng tez javob: 1-o‘rin','🥈 Tezlik bo‘yicha 2-o‘rin','🥉 Tezlik bo‘yicha 3-o‘rin'][r]+'</p>':''}
 function hardHtml(){const n=players.length;if(!n)return'';const L=S.phase=='q'?S.q:S.q+1;
@@ -791,7 +804,7 @@ function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}document
 document.documentElement.lang=lang;
 /* menyu */
 function openMenu(){closeMenu();const m=document.createElement('div');m.id='menu';
- m.innerHTML=`<div class="shade" onclick="closeMenu()"></div><nav aria-label="Menyu"><button class="s close" aria-label="Yopish" onclick="closeMenu()">✕</button>${langD()}${role?'':`<button class="item" onclick="goMenu('set')">Sozlamalar</button><button class="item" onclick="closeMenu();showHist()">Tarix</button><button class="item" onclick="goMenu('land')">Bosh sahifa</button>`}<button class="item" onclick="toggleSnd(this)"><span>${CFG.mute?'🔇':'🔊'}</span> Tovushlar</button></nav>`;
+ m.innerHTML=`<div class="shade" onclick="closeMenu()"></div><nav aria-label="Menyu"><button class="s close" aria-label="Yopish" onclick="closeMenu()">✕</button>${langD()}${role?'':`<button class="item" onclick="goMenu('set')">Sozlamalar</button><button class="item" onclick="closeMenu();showHist()">Tarix</button><button class="item" onclick="goMenu('land')">Bosh sahifa</button>`}${role==='stu'?'<button class="item" onclick="closeMenu();askLeave()"><span>←</span> Xonadan chiqish</button>':''}<button class="item" onclick="toggleSnd(this)"><span>${CFG.mute?'🔇':'🔊'}</span> Tovushlar</button></nav>`;
  document.body.appendChild(m);$('#menu .close').focus()}
 function closeMenu(){const m=$('#menu');if(m)m.remove()}
 function goMenu(s){closeMenu();mode=null;step=s;home()}
@@ -1245,7 +1258,7 @@ function sub(){
 function top_(){
  app.innerHTML=`${H1}<div id="view"></div><div id="qa"></div>`;
  const badge=document.createElement('div');badge.className='es-room-code';badge.innerHTML=`<span>XONA</span><b>${esc(code)}</b><button onclick="showRoomCode()">QR / Kod</button>`;document.body.appendChild(badge);
- const trigger=document.createElement('button');trigger.className='es-menu-trigger';trigger.id='esMenuTrigger';trigger.setAttribute('aria-label','Taqdimot menyusi');trigger.textContent='☰';trigger.onclick=togglePresenterMenu;document.body.appendChild(trigger);
+ const trigger=document.createElement('button');trigger.className='es-menu-trigger';trigger.id='esMenuTrigger';trigger.setAttribute('aria-label','Taqdimot menyusi');trigger.innerHTML='<span class="bars"><i></i><i></i><i></i></span>';trigger.onclick=togglePresenterMenu;document.body.appendChild(trigger);
 }
 
 document.addEventListener('keydown',e=>{

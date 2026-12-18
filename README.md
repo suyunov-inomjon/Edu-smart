@@ -103,3 +103,7 @@
 - **Pauza ikonkasi:** toza ⏸ (davom ettirishda ▶).
 - **Yoqilgan tugmalar:** menyuda sariq ramka + yashil fon (Pauza, Yuklab olish, Mustaqil varaqlash, Qora rasmni oqartirish).
 - Qora rasmni avtomatik oqartirish va menyudan oldingi/keyingi, "Fayl qo‘shish" olib tashlanishi V11 dan saqlangan; slayd oxiridagi ＋ qoldi.
+
+## V13 (final)
+- Zoom "Hamma uchun" tugmasi, ⏸/▶ pauza belgisi, yoqilgan tugmalar (sariq ramka + yashil fon).
+- Ustozda zoom yozuvi bazaga o‘tganda "✓ Zoom bazaga yozildi (v13)" chiqadi; talabada "🔍 Ustoz zoom qildi (v13)".
